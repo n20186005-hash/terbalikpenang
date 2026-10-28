@@ -4,6 +4,8 @@
  * the story; coral route marks and inverted shophouse geometry carry the interface.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TopicLinks from "../components/TopicLinks.astro";
+import { ui } from "../data/ui";
 
 const address = "45, Lebuh Kimberley, George Town, 10100 George Town, Pulau Pinang, Malaysia";
 const mapUrl = "https://maps.app.goo.gl/gk7T76pQTtcqWbXBA";
@@ -381,6 +383,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
         <details><summary data-i18n="faq_5_s" data-ms={t.faq_5_s.ms} data-en={t.faq_5_s.en} data-zh={t.faq_5_s.zh}>{t.faq_5_s.ms}<span>+</span></summary><p data-i18n="faq_5_p" data-ms={t.faq_5_p.ms} data-en={t.faq_5_p.en} data-zh={t.faq_5_p.zh}>{t.faq_5_p.ms}</p></details>
       </div>
     </section>
+    <TopicLinks />
     <section class="closing-section">
       <img class="closing-pattern" src="/upside-down-museum-pattern.png" alt="" aria-hidden="true" />
       <div class="closing-copy">
@@ -393,7 +396,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
     </section>
   </main>
   <footer class="site-footer">
-    <div class="section-wrap"><p><span data-i18n="source_snapshot" data-ms={t.source_snapshot.ms} data-en={t.source_snapshot.en} data-zh={t.source_snapshot.zh}>{t.source_snapshot.ms}</span> <a href="https://www.mypenang.gov.my/view_directory.php?id=S3ZWb3hERHUrS1BiRTJjMGFCUWo0UT09">Penang Global Tourism</a> · <a href="https://mypenang.gov.my/uploads/downloads/PTM-ENG2026-1.pdf">2026 tourism map</a>. <a href="https://www.facebook.com/upsidedownmuseum">Operator page linked by PGT</a>. </p></div>
+    <div class="section-wrap"><p><span data-i18n="source_snapshot" data-ms={t.source_snapshot.ms} data-en={t.source_snapshot.en} data-zh={t.source_snapshot.zh}>{t.source_snapshot.ms}</span> <a href="https://www.mypenang.gov.my/view_directory.php?id=S3ZWb3hERHUrS1BiRTJjMGFCUWo0UT09" data-i18n="footer_src_pgt" data-ms={ui.footer_src_pgt.ms} data-en={ui.footer_src_pgt.en} data-zh={ui.footer_src_pgt.zh}>{ui.footer_src_pgt.ms}</a> · <a href="https://mypenang.gov.my/uploads/downloads/PTM-ENG2026-1.pdf" data-i18n="footer_src_map" data-ms={ui.footer_src_map.ms} data-en={ui.footer_src_map.en} data-zh={ui.footer_src_map.zh}>{ui.footer_src_map.ms}</a>. <a href="https://www.facebook.com/upsidedownmuseum" data-i18n="footer_src_operator" data-ms={ui.footer_src_operator.ms} data-en={ui.footer_src_operator.en} data-zh={ui.footer_src_operator.zh}>{ui.footer_src_operator.ms}</a>. </p></div>
     <div class="footer-grid section-wrap">
       <div class="footer-brand-col">
         <a class="brand footer-brand" href="#atas" data-i18n="footer_brand_aria" data-ms={t.header_aria_brand.ms} data-en={t.header_aria_brand.en} data-zh={t.header_aria_brand.zh} aria-label={t.header_aria_brand.ms}>

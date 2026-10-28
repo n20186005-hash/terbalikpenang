@@ -1,0 +1,219 @@
+---
+/**
+ * TopicPage renders one programmatic-SEO topic (/<slug>). It reuses the
+ * homepage design language (Nyonya-poster indigo/coral/paper) and the exact
+ * trilingual data-i18n switching pattern, so the client language switcher in
+ * BaseLayout keeps working. Content comes entirely from src/data/topics.ts.
+ *
+ * JSON-LD emits the shared TouristAttraction entity plus per-language
+ * BreadcrumbList, WebPage and FAQPage schemas (switchable via data-i18n).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import { TOPICS } from "../data/topics";
+import type { Topic } from "../data/topics";
+import {
+  CLUSTER_LABELS,
+  SITE_NAME,
+  attractionSchema,
+  breadcrumbSchema,
+  faqSchema,
+  webPageSchema,
+} from "../lib/seo";
+
+interface Props {
+  topic: Topic;
+}
+const { topic } = Astro.props;
+
+const siteUrl = Astro.site as URL;
+const path = Astro.url.pathname;
+
+const cluster = CLUSTER_LABELS[topic.group];
+const heroAlt = {
+  ms: "Ruang tema songsang di dalam Muzium Terbalik Pulau Pinang",
+  en: "An inverted themed room inside Upside Down Museum Penang",
+  zh: "槟城颠倒博物馆内的倒置主题场景",
+};
+
+// Other topics in the same cluster, for internal linking.
+const related = TOPICS.filter((t) => t.group === topic.group && t.slug !== topic.slug).slice(0, 6);
+
+// Default (server-rendered) language is ms to match the homepage + BaseLayout.
+const df = "ms" as const;
+---
+
+<BaseLayout
+  titleMs={topic.ms.metaTitle}
+  titleEn={topic.en.metaTitle}
+  titleZh={topic.zh.metaTitle}
+  descMs={topic.ms.metaDescription}
+  descEn={topic.en.metaDescription}
+  descZh={topic.zh.metaDescription}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(attractionSchema(siteUrl))} />
+  <script
+    is:inline
+    type="application/ld+json"
+    data-i18n="topic_breadcrumb"
+    data-ms={JSON.stringify(breadcrumbSchema(siteUrl, path, topic, "ms"))}
+    data-en={JSON.stringify(breadcrumbSchema(siteUrl, path, topic, "en"))}
+    data-zh={JSON.stringify(breadcrumbSchema(siteUrl, path, topic, "zh"))}
+    set:html={JSON.stringify(breadcrumbSchema(siteUrl, path, topic, df))}
+  />
+  <script
+    is:inline
+    type="application/ld+json"
+    data-i18n="topic_webpage"
+    data-ms={JSON.stringify(webPageSchema(siteUrl, path, topic, "ms"))}
+    data-en={JSON.stringify(webPageSchema(siteUrl, path, topic, "en"))}
+    data-zh={JSON.stringify(webPageSchema(siteUrl, path, topic, "zh"))}
+    set:html={JSON.stringify(webPageSchema(siteUrl, path, topic, df))}
+  />
+  <script
+    is:inline
+    type="application/ld+json"
+    data-i18n="topic_faq"
+    data-ms={JSON.stringify(faqSchema(topic, "ms"))}
+    data-en={JSON.stringify(faqSchema(topic, "en"))}
+    data-zh={JSON.stringify(faqSchema(topic, "zh"))}
+    set:html={JSON.stringify(faqSchema(topic, df))}
+  />
+
+  <SiteHeader />
+
+  <main>
+    <section class="topic-hero" aria-labelledby="tajuk-topik">
+      <div class="topic-hero-inner">
+        <p class="eyebrow">
+          <span></span>
+          <span data-i18n="topic_cluster" data-ms={cluster.ms} data-en={cluster.en} data-zh={cluster.zh}>{cluster.ms}</span>
+        </p>
+        <h1 id="tajuk-topik" data-i18n="topic_h1" data-ms={topic.ms.h1} data-en={topic.en.h1} data-zh={topic.zh.h1}>{topic.ms.h1}</h1>
+        <p class="topic-lead" data-i18n="topic_lead" data-ms={topic.ms.lead} data-en={topic.en.lead} data-zh={topic.zh.lead}>{topic.ms.lead}</p>
+      </div>
+      <div class="topic-hero-visual" aria-hidden="true">
+        <img src="/upside-down-museum-room.jpg" data-i18n="topic_hero_alt" data-ms={heroAlt.ms} data-en={heroAlt.en} data-zh={heroAlt.zh} alt={heroAlt.ms} loading="lazy" />
+        <div class="corner-frame"></div>
+      </div>
+    </section>
+
+    <nav class="topic-breadcrumb section-wrap" aria-label="Breadcrumb">
+      <a href="/" data-i18n="topic_home" data-ms="Laman utama" data-en="Home" data-zh="首页">Laman utama</a>
+      <span aria-hidden="true">·</span>
+      <span data-i18n="topic_cluster_2" data-ms={cluster.ms} data-en={cluster.en} data-zh={cluster.zh}>{cluster.ms}</span>
+      <span aria-hidden="true">·</span>
+      <span data-i18n="topic_h1_2" data-ms={topic.ms.h1} data-en={topic.en.h1} data-zh={topic.zh.h1}>{topic.ms.h1}</span>
+    </nav>
+
+    <section class="topic-blocks section-wrap" aria-label="Guide content">
+      {topic.ms.blocks.map((block, i) => (
+        <article class="topic-block">
+          <div class="section-marker">
+            <span>{String(i + 1).padStart(2, "0")}</span><i></i>
+            <span data-i18n="topic_block_kicker" data-ms={cluster.ms} data-en={cluster.en} data-zh={cluster.zh}>{cluster.ms}</span>
+          </div>
+          <h2 data-i18n="topic_block_heading" data-ms={block.heading} data-en={topic.en.blocks[i]?.heading ?? block.heading} data-zh={topic.zh.blocks[i]?.heading ?? block.heading}>{block.heading}</h2>
+          <p data-i18n="topic_block_body" data-ms={block.body} data-en={topic.en.blocks[i]?.body ?? block.body} data-zh={topic.zh.blocks[i]?.body ?? block.body}>{block.body}</p>
+        </article>
+      ))}
+    </section>
+
+    <div class="poster-break" aria-hidden="true"><span>↘</span><span>↗</span><span>↘</span></div>
+
+    <section class="topic-faq section-wrap" id="soalan" aria-labelledby="tajuk-soalan-topik">
+      <div class="faq-intro">
+        <div class="section-marker">
+          <span>?</span><i></i>
+          <span data-i18n="topic_faq_label" data-ms="Soalan lazim" data-en="Frequently asked" data-zh="常见问题">Soalan lazim</span>
+        </div>
+        <h2 id="tajuk-soalan-topik" data-i18n="topic_faq_title" data-ms={`Soalan tentang ${topic.ms.h1}`} data-en={`Questions about ${topic.en.h1}`} data-zh={`关于${topic.zh.h1}的常见问题`}>{`Soalan tentang ${topic.ms.h1}`}</h2>
+      </div>
+      <div class="faq-list">
+        {topic.ms.faqs.map((faq, i) => (
+          <details open={i === 0}>
+            <summary data-i18n="topic_faq_q" data-ms={faq.q} data-en={topic.en.faqs[i]?.q ?? faq.q} data-zh={topic.zh.faqs[i]?.q ?? faq.q}>{faq.q}<span>+</span></summary>
+            <p data-i18n="topic_faq_a" data-ms={faq.a} data-en={topic.en.faqs[i]?.a ?? faq.a} data-zh={topic.zh.faqs[i]?.a ?? faq.a}>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="topic-related section-wrap" aria-labelledby="tajuk-related">
+        <div class="section-marker light">
+          <span>→</span><i></i>
+          <span data-i18n="topic_related_label" data-ms={`Lagi dalam ${cluster.ms}`} data-en={`More in ${cluster.en}`} data-zh={`${cluster.zh}更多攻略`}>{`Lagi dalam ${cluster.ms}`}</span>
+        </div>
+        <ul class="topic-related-list">
+          {related.map((rel) => (
+            <li>
+              <a href={`/${rel.slug}/`} data-i18n="topic_related_link" data-ms={rel.ms.h1} data-en={rel.en.h1} data-zh={rel.zh.h1}>{rel.ms.h1} <span aria-hidden="true">↗</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="closing-section">
+      <img class="closing-pattern" src="/upside-down-museum-pattern.png" alt="" aria-hidden="true" />
+      <div class="closing-copy">
+        <p class="eyebrow light"><span></span> <span data-i18n="topic_closing_eyebrow" data-ms="Terus ke muzium" data-en="On to the museum" data-zh="前往博物馆">Terus ke muzium</span></p>
+        <h2>
+          <span data-i18n="topic_closing_a" data-ms={cluster.ms} data-en={cluster.en} data-zh={cluster.zh}>{cluster.ms}</span>
+          <em data-i18n="topic_closing_b" data-ms="ke Muzium Terbalik." data-en="at the Upside Down Museum." data-zh="到颠倒博物馆。">ke Muzium Terbalik.</em>
+        </h2>
+        <a class="button button-paper" href="/" data-i18n="topic_back_home" data-ms="Kembali ke panduan" data-en="Back to the guide" data-zh="返回指南">Kembali ke panduan <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .topic-hero{position:relative;min-height:380px;padding:clamp(4rem,8vw,7.5rem) 0;background:var(--ink);color:var(--paper);overflow:hidden;display:grid;grid-template-columns:1.4fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .topic-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(17,43,73,.97) 0%,rgba(17,43,73,.82) 55%,rgba(17,43,73,.25) 90%);opacity:.55}
+  .topic-hero-inner{position:relative;z-index:1;max-width:760px}
+  .topic-hero .eyebrow{color:var(--mango)}
+  .topic-hero h1{margin:1.2rem 0 1.1rem;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.05}
+  .topic-hero h1 em{font-style:italic;color:var(--mango)}
+  .topic-lead{color:rgba(247,240,223,.82);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.75;max-width:620px}
+  .topic-hero-visual{position:relative;z-index:1}
+  .topic-hero-visual img{width:100%;height:auto;border:6px solid var(--paper);transform:rotate(1.4deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .topic-hero-visual .corner-frame{position:absolute;inset:-14px;border:2px solid var(--coral);transform:rotate(-2deg);pointer-events:none}
+  .topic-breadcrumb{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding-top:1.6rem;padding-bottom:.4rem;color:var(--slate);font-size:.78rem;font-weight:600;letter-spacing:.02em}
+  .topic-breadcrumb a{color:var(--ink);border-bottom:1px solid transparent;transition:color .18s ease,border-color .18s ease}
+  .topic-breadcrumb a:hover{color:var(--coral);border-color:var(--coral)}
+  .topic-blocks{padding:clamp(3rem,6vw,6rem) 0;display:grid;gap:clamp(3rem,6vw,5rem)}
+  .topic-block h2{margin:1.4rem 0 1rem;font-size:clamp(2rem,3.6vw,3.4rem);font-weight:400;font-family:var(--serif);line-height:1.1}
+  .topic-block h2 em{font-style:italic;color:var(--coral)}
+  .topic-block p{color:var(--slate);font-size:.98rem;line-height:1.85;max-width:680px}
+  .topic-faq{padding:clamp(3rem,6vw,6rem) 0;display:grid;grid-template-columns:280px 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
+  .faq-intro{position:sticky;top:7rem}
+  .topic-faq h2{margin-top:1.4rem;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:400;font-family:var(--serif);line-height:1.08}
+  .topic-faq h2 em{font-style:italic;color:var(--coral)}
+  .faq-list details{border-top:1px solid var(--line);padding:1.3rem 0}
+  .faq-list details:last-child{border-bottom:1px solid var(--line)}
+  .faq-list summary{cursor:pointer;font-family:var(--serif);font-size:1.22rem;font-weight:400;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .faq-list summary span{color:var(--coral);font-size:1.4rem;transition:transform .2s ease}
+  .faq-list details[open] summary span{transform:rotate(45deg)}
+  .faq-list p{margin:1rem 0 0;color:var(--slate);font-size:.92rem;line-height:1.8}
+  .topic-related{padding:clamp(2.5rem,5vw,5rem) 0}
+  .topic-related-list{margin:1.6rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .topic-related-list a{display:block;padding:1.3rem 1.4rem;background:var(--paper-deep);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.92rem;transition:transform .2s ease,border-color .2s ease}
+  .topic-related-list a:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--coral)}
+  .topic-related-list a span{color:var(--coral)}
+  @media(max-width:880px){
+    .topic-hero{grid-template-columns:1fr}
+    .topic-hero-visual{max-width:420px;margin-top:2rem}
+    .topic-faq{grid-template-columns:1fr}
+    .faq-intro{position:static}
+    .topic-related-list{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .topic-hero{min-height:auto;padding-block:4rem}
+    .topic-related-list{grid-template-columns:1fr}
+  }
+</style>

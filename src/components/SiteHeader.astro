@@ -1,0 +1,35 @@
+---
+/**
+ * Trilingual site header, reused on topic pages. Mirrors the homepage header
+ * markup (brand / nav / language switcher / map pin) but points nav to the
+ * homepage sections so the links still resolve from a topic URL.
+ */
+import { ui, MAP_URL } from "../data/ui";
+interface Props {
+  backAnchor?: string;
+}
+const { backAnchor = "/" } = Astro.props;
+---
+<header class="site-header">
+  <a class="brand" href={backAnchor} data-i18n="header_brand_aria" data-ms={ui.header_aria_brand.ms} data-en={ui.header_aria_brand.en} data-zh={ui.header_aria_brand.zh} aria-label={ui.header_aria_brand.ms}>
+    <img src="/upside-down-museum-logo.png" alt="" width="48" height="48" />
+    <span>
+      <strong>Upside Down</strong>
+      <small data-i18n="brand_small" data-ms={ui.brand_small.ms} data-en={ui.brand_small.en} data-zh={ui.brand_small.zh}>{ui.brand_small.ms}</small>
+    </span>
+  </a>
+  <nav data-i18n="nav_aria_label" data-ms={ui.nav_aria.ms} data-en={ui.nav_aria.en} data-zh={ui.nav_aria.zh} aria-label={ui.nav_aria.ms}>
+    <a href="/#pengalaman" data-i18n="nav_pengalaman" data-ms={ui.nav_pengalaman.ms} data-en={ui.nav_pengalaman.en} data-zh={ui.nav_pengalaman.zh}>{ui.nav_pengalaman.ms}</a>
+    <a href="/#rancang" data-i18n="nav_rancang" data-ms={ui.nav_rancang.ms} data-en={ui.nav_rancang.en} data-zh={ui.nav_rancang.zh}>{ui.nav_rancang.ms}</a>
+    <a href="/#sekitar" data-i18n="nav_sekitar" data-ms={ui.nav_sekitar.ms} data-en={ui.nav_sekitar.en} data-zh={ui.nav_sekitar.zh}>{ui.nav_sekitar.ms}</a>
+    <a href="/#soalan" data-i18n="nav_soalan" data-ms={ui.nav_soalan.ms} data-en={ui.nav_soalan.en} data-zh={ui.nav_soalan.zh}>{ui.nav_soalan.ms}</a>
+  </nav>
+  <div class="lang-switcher" data-i18n="switcher_aria_label" data-ms={ui.switcher_aria.ms} data-en={ui.switcher_aria.en} data-zh={ui.switcher_aria.zh} role="group" aria-label={ui.switcher_aria.ms}>
+    <button data-lang-switch="ms" type="button">{ui.lang_switch_ms.ms}</button>
+    <button data-lang-switch="en" type="button">{ui.lang_switch_en.ms}</button>
+    <button data-lang-switch="zh" type="button">{ui.lang_switch_zh.ms}</button>
+  </div>
+  <a class="header-pin" href={MAP_URL} target="_blank" rel="noreferrer" data-i18n="header_pin_text" data-ms={ui.header_pin_text.ms} data-en={ui.header_pin_text.en} data-zh={ui.header_pin_text.zh}>
+    {ui.header_pin_text.ms} <span aria-hidden="true">↗</span>
+  </a>
+</header>

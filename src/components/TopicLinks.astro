@@ -1,0 +1,50 @@
+---
+/**
+ * TopicLinks is the internal-link hub placed on the homepage. It lists every
+ * programmatic-SEO topic grouped by cluster, each link carrying trilingual
+ * data-i18n so the homepage language switcher keeps the hub in sync.
+ */
+import { TOPICS } from "../data/topics";
+import { CLUSTER_LABELS, GROUP_ORDER, topicsByGroup } from "../lib/seo";
+
+const grouped = topicsByGroup();
+const groups = GROUP_ORDER.filter((g) => grouped[g].length > 0);
+---
+<section class="topic-links-section section-wrap" aria-labelledby="tajuk-topik-hub">
+  <div class="topic-links-head">
+    <div class="section-marker">
+      <span>06</span><i></i>
+      <span data-i18n="hub_label" data-ms="Panduan topik" data-en="Topic guides" data-zh="专题攻略">Panduan topik</span>
+    </div>
+    <h2 id="tajuk-topik-hub" data-i18n="hub_title" data-ms="Lagi yang anda mungkin cari" data-en="More you might be looking for" data-zh="你可能还想了解">Lagi yang anda mungkin cari</h2>
+  </div>
+  <div class="topic-links-grid">
+    {groups.map((g) => (
+      <article class="topic-links-group">
+        <h3 data-i18n={`hub_group_${g}`} data-ms={CLUSTER_LABELS[g].ms} data-en={CLUSTER_LABELS[g].en} data-zh={CLUSTER_LABELS[g].zh}>{CLUSTER_LABELS[g].ms}</h3>
+        <ul>
+          {grouped[g].map((topic) => (
+            <li>
+              <a href={`/${topic.slug}/`} data-i18n={`hub_link_${topic.slug}`} data-ms={topic.ms.h1} data-en={topic.en.h1} data-zh={topic.zh.h1}>{topic.ms.h1} <span aria-hidden="true">↗</span></a>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .topic-links-section{padding:clamp(3.5rem,7vw,7rem) 0}
+  .topic-links-head{margin-bottom:clamp(2rem,4vw,3.5rem)}
+  .topic-links-head h2{margin-top:1.3rem;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.6rem);line-height:1.1}
+  .topic-links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+  .topic-links-group{padding:1.6rem 1.5rem;background:var(--paper-deep);border:1px solid var(--line)}
+  .topic-links-group h3{margin:0 0 1.1rem;font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--ink);border-bottom:2px solid var(--coral);padding-bottom:.7rem}
+  .topic-links-group ul{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
+  .topic-links-group a{display:block;color:var(--slate);font-size:.86rem;font-weight:600;line-height:1.4;transition:color .18s ease}
+  .topic-links-group a:hover{color:var(--coral)}
+  .topic-links-group a span{color:var(--coral)}
+  @media(max-width:880px){.topic-links-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.topic-links-grid{grid-template-columns:1fr}}
+</style>

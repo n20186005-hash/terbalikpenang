@@ -1,0 +1,20 @@
+---
+/**
+ * Dynamic route for the 36 programmatic-SEO topic pages. Each topic is a
+ * single URL (/<slug>) rendered by TopicPage; the language switcher is
+ * client-side, so we only generate one static page per slug (default ms).
+ */
+import TopicPage from "../components/TopicPage.astro";
+import { TOPICS } from "../data/topics";
+
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+  }));
+}
+
+const { topic: slug } = Astro.params;
+const topic = TOPICS.find((t) => t.slug === slug);
+if (!topic) return Astro.redirect("/404");
+---
+<TopicPage topic={topic} />

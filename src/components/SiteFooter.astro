@@ -1,0 +1,51 @@
+---
+/**
+ * Trilingual site footer, reused on topic pages. Mirrors the homepage footer
+ * layout (brand + language switcher / legal links / image notice).
+ */
+import { ui } from "../data/ui";
+---
+<footer class="site-footer">
+  <div class="section-wrap">
+    <p>
+      <span data-i18n="source_snapshot" data-ms={ui.source_snapshot.ms} data-en={ui.source_snapshot.en} data-zh={ui.source_snapshot.zh}>{ui.source_snapshot.ms}</span>
+      <a href="https://www.mypenang.gov.my/view_directory.php?id=S3ZWb3hERHUrS1BiRTJjMGFCUWo0UT09" data-i18n="footer_src_pgt" data-ms={ui.footer_src_pgt.ms} data-en={ui.footer_src_pgt.en} data-zh={ui.footer_src_pgt.zh}>{ui.footer_src_pgt.ms}</a> ·
+      <a href="https://mypenang.gov.my/uploads/downloads/PTM-ENG2026-1.pdf" data-i18n="footer_src_map" data-ms={ui.footer_src_map.ms} data-en={ui.footer_src_map.en} data-zh={ui.footer_src_map.zh}>{ui.footer_src_map.ms}</a> ·
+      <a href="https://www.facebook.com/upsidedownmuseum" data-i18n="footer_src_operator" data-ms={ui.footer_src_operator.ms} data-en={ui.footer_src_operator.en} data-zh={ui.footer_src_operator.zh}>{ui.footer_src_operator.ms}</a>.
+    </p>
+  </div>
+  <div class="footer-grid section-wrap">
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="/" data-i18n="footer_brand_aria" data-ms={ui.header_aria_brand.ms} data-en={ui.header_aria_brand.en} data-zh={ui.header_aria_brand.zh} aria-label={ui.header_aria_brand.ms}>
+        <img src="/upside-down-museum-logo.png" alt="" width="42" height="42" />
+        <span>
+          <strong>Upside Down</strong>
+          <small data-i18n="brand_small_footer" data-ms={ui.brand_small.ms} data-en={ui.brand_small.en} data-zh={ui.brand_small.zh}>{ui.brand_small.ms}</small>
+        </span>
+      </a>
+      <div class="lang-switcher" data-i18n="switcher_aria_footer_label" data-ms={ui.switcher_aria.ms} data-en={ui.switcher_aria.en} data-zh={ui.switcher_aria.zh} role="group" aria-label={ui.switcher_aria.ms}>
+        <button data-lang-switch="ms" type="button">{ui.lang_switch_ms.ms}</button>
+        <button data-lang-switch="en" type="button">{ui.lang_switch_en.ms}</button>
+        <button data-lang-switch="zh" type="button">{ui.lang_switch_zh.ms}</button>
+      </div>
+      <p class="footer-nonprofit" data-i18n="footer_nonprofit" data-ms={ui.footer_nonprofit.ms} data-en={ui.footer_nonprofit.en} data-zh={ui.footer_nonprofit.zh}>{ui.footer_nonprofit.ms}</p>
+      <p class="footer-sources">
+        <span data-i18n="footer_sources_prefix" data-ms={ui.footer_sources_prefix.ms} data-en={ui.footer_sources_prefix.en} data-zh={ui.footer_sources_prefix.zh}>{ui.footer_sources_prefix.ms}</span><strong data-i18n="footer_sources_org1" data-ms={ui.footer_sources_org1.ms} data-en={ui.footer_sources_org1.en} data-zh={ui.footer_sources_org1.zh}>{ui.footer_sources_org1.ms}</strong><span data-i18n="footer_sources_sep1" data-ms={ui.footer_sources_sep1.ms} data-en={ui.footer_sources_sep1.en} data-zh={ui.footer_sources_sep1.zh}>{ui.footer_sources_sep1.ms}</span><strong data-i18n="footer_sources_org2" data-ms={ui.footer_sources_org2.ms} data-en={ui.footer_sources_org2.en} data-zh={ui.footer_sources_org2.zh}>{ui.footer_sources_org2.ms}</strong><span data-i18n="footer_sources_sep2" data-ms={ui.footer_sources_sep2.ms} data-en={ui.footer_sources_sep2.en} data-zh={ui.footer_sources_sep2.zh}>{ui.footer_sources_sep2.ms}</span><strong data-i18n="footer_sources_org3" data-ms={ui.footer_sources_org3.ms} data-en={ui.footer_sources_org3.en} data-zh={ui.footer_sources_org3.zh}>{ui.footer_sources_org3.ms}</strong><span data-i18n="footer_sources_suffix" data-ms={ui.footer_sources_suffix.ms} data-en={ui.footer_sources_suffix.en} data-zh={ui.footer_sources_suffix.zh}>{ui.footer_sources_suffix.ms}</span>
+      </p>
+    </div>
+    <div class="footer-links-col">
+      <p class="footer-heading" data-i18n="footer_legal_heading" data-ms={ui.footer_legal_heading.ms} data-en={ui.footer_legal_heading.en} data-zh={ui.footer_legal_heading.zh}>{ui.footer_legal_heading.ms}</p>
+      <nav class="footer-nav" aria-label="Legal navigation">
+        <a href="/privacy" data-i18n="footer_legal_privacy" data-ms={ui.footer_legal_privacy.ms} data-en={ui.footer_legal_privacy.en} data-zh={ui.footer_legal_privacy.zh}>{ui.footer_legal_privacy.ms}</a>
+        <a href="/terms" data-i18n="footer_legal_terms" data-ms={ui.footer_legal_terms.ms} data-en={ui.footer_legal_terms.en} data-zh={ui.footer_legal_terms.zh}>{ui.footer_legal_terms.ms}</a>
+        <a href="/cookies" data-i18n="footer_legal_cookies" data-ms={ui.footer_legal_cookies.ms} data-en={ui.footer_legal_cookies.en} data-zh={ui.footer_legal_cookies.zh}>{ui.footer_legal_cookies.ms}</a>
+      </nav>
+      <p class="footer-copyright" data-i18n="footer_copyright" data-ms={ui.footer_copyright.ms} data-en={ui.footer_copyright.en} data-zh={ui.footer_copyright.zh}>{ui.footer_copyright.ms}</p>
+    </div>
+    <div class="footer-image-col">
+      <p class="footer-heading" data-i18n="footer_image_heading" data-ms={ui.footer_image_heading.ms} data-en={ui.footer_image_heading.en} data-zh={ui.footer_image_heading.zh}>{ui.footer_image_heading.ms}</p>
+      <p class="footer-image-note" data-i18n="footer_image_note" data-ms={ui.footer_image_note.ms} data-en={ui.footer_image_note.en} data-zh={ui.footer_image_note.zh}>{ui.footer_image_note.ms}</p>
+      <a class="footer-to-top" href="/" data-i18n="footer_to_top" data-ms={ui.footer_to_top.ms} data-en={ui.footer_to_top.en} data-zh={ui.footer_to_top.zh}>{ui.footer_to_top.ms}</a>
+    </div>
+  </div>
+</footer>
