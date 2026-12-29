@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import {copy,routes} from '../data/island'
+function t(line:string){
+ const [ms,en,zh]=line.split('|')
+ return {'data-i18n':'island','data-ms':ms,'data-en':en,'data-zh':zh}
+}
+const first=(line:string)=>line.split('|')[0]
+const [titleMs,titleEn,titleZh]=copy[0].split('|')
+const [descMs,descEn,descZh]=copy[1].split('|')
+const paths=[[216,151,251,143],[131,156,165,137],[236,95,259,109],[54,76,99,49],[81,270,110,216]]
+const alt='Laut di timur laut, warisan di George Town, hutan di barat bandar, keluarga di barat laut dan kampung di barat daya.|The seafront lies northeast of historic George Town, forest to the west, family gardens northwest and villages southwest.|乔治市人文线东北是海滨，向西是山林，西北是亲子花园，西南是乡野。'
+const labels=['Seni jalanan|Street art walk|壁画步行攻略','The Habitat','George Town UNESCO','Entopia','Pulau Betong']
+---
+<BaseLayout {titleMs} {titleEn} {titleZh} {descMs} {descEn} {descZh} image="">
+ <SiteHeader/>
+ <main class="section-wrap" id="top">
+ <h1 {...t(copy[0])}>{titleMs}</h1>
+ <p {...t(copy[2])}>{first(copy[2])}</p>
+ <figure>
+ <svg viewBox="0 0 300 350" width="300" height="350" role="img" aria-label={first(alt)} {...t(alt)}>
+ <path fill="#fff5de" stroke="#173b63" stroke-width="2" d="M16 66Q23 29 61 47L94 29L142 46L177 40L201 69L223 101L268 91L278 125L244 139L217 177L212 241L182 308L164 330L112 310L85 327L45 305L61 265L49 233L66 202L53 171L68 129L36 108Z"/>
+ <path d="M94 132l20-37 15 27 11-15 18 25M21 194q7-6 14 0t14 0M230 249q9-8 18 0t18 0M229 262q9-8 18 0t18 0" stroke="#69958d" fill="none" stroke-width="3"/>
+ <text x="259" y="40">N</text><path d="M259 7l-7 17 7-4 7 4Z"/>
+ {routes.map(([color],i)=>{
+ const [x,y,a,b]=paths[i]
+ return <g><path d={`M${x} ${y} L${a} ${b}`} stroke={color} stroke-width="5" stroke-dasharray="6 4"/><circle cx={a} cy={b} r="5" fill={color}/><circle cx={x} cy={y} r="15" fill={color}/><text x={x} y={y+6} fill="white">{i+1}</text></g>
+ })}
+ </svg>
+ <figcaption><p {...t(copy[3])}>{first(copy[3])}</p>
+ {routes.map(([color,name],i)=><a style={{color}} href={'#r'+i}><b>{i+1}</b><span {...t(name)}>{first(name)}</span></a>)}
+ </figcaption>
+ </figure>
+ {routes.map(([color,name,href,intro,...stops],i)=><section id={'r'+i} style={{color}} tabindex="-1">
+ <h2>{i+1} · <span {...t(name)}>{first(name)}</span></h2>
+ <p {...t(intro)}>{first(intro)}</p>
+ <ol>{stops.map(stop=><li {...t(stop)}>{first(stop)}</li>)}</ol>
+ <a href={href} {...(i===0?t(labels[i]):{})}>{first(labels[i])}</a>
+ </section>)}
+ <section><h2 {...t(copy[4])}>{first(copy[4])}</h2>
+ <p {...t(copy[5])}>{first(copy[5])}</p>
+ <a href="/opening-hours/" {...t('Waktu muzium|Museum hours|博物馆开放时间')}>Waktu muzium</a>
+ <a href="https://www.penanghill.gov.my/">Penang Hill</a>
+ <a href="https://tropicalspicegarden.com/">Tropical Spice Garden</a>
+ <a href="https://myrapid.com.my/">Rapid Penang</a></section>
+ <section><h2 {...t(copy[6])}>{first(copy[6])}</h2>
+ {[7,9,11,13].map(i=><><h3 {...t(copy[i])}>{first(copy[i])}</h3><p {...t(copy[i+1])}>{first(copy[i+1])}</p></>)}
+ </section>
+ </main>
+ <SiteFooter/>
+</BaseLayout>
+<style>
+main{max-width:860px;overflow-wrap:anywhere;padding-block:3rem;line-height:1.75}
+h1,h2{line-height:1.16;letter-spacing:-.02em;max-width:none}
+h1{font-size:clamp(2rem,5vw,4rem)}h2{font-size:clamp(1.6rem,4vw,2.6rem)}
+figure{margin:2rem 0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper-deep);align-items:center}
+svg{width:100%;height:auto;background:#c4e4e7}
+text{font:bold 17px sans-serif;text-anchor:middle}
+figcaption{padding:1rem}
+section{padding:2rem 0;border-top:3px dashed currentColor}
+p,li{color:var(--ink)}
+ol{list-style:decimal;padding-left:1.5rem}
+li{margin-bottom:.85rem}
+a{min-height:48px;display:flex;align-items:center;gap:.75rem;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+:global(body:has(#r0) .lang-switcher button){min-height:48px;min-width:48px}
+:global(body:has(#r0) :focus-visible){outline:3px solid #db7622;outline-offset:3px}
+@media(max-width:700px){figure{grid-template-columns:1fr}}
+</style>

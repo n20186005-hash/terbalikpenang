@@ -18,7 +18,7 @@ interface Props {
 
 const { titleMs, titleEn, titleZh, descMs, descEn, descZh, image = "/upside-down-museum-exterior.jpg", noindex = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const socialImage = Astro.site ? new URL(image, Astro.site) : undefined;
+const socialImage = Astro.site && image ? new URL(image, Astro.site) : undefined;
 const defaultLang = "ms";
 ---
 
@@ -117,7 +117,7 @@ const defaultLang = "ms";
           document.addEventListener("click", function (e) {
             var t = e.target;
             while (t && t.getAttribute && !t.getAttribute("data-lang-switch")) t = t.parentNode;
-            if (!t) return;
+            if (!t || !t.getAttribute) return;
             e.preventDefault();
             applyLang(t.getAttribute("data-lang-switch"));
           });

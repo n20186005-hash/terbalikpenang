@@ -1,0 +1,43 @@
+// Malay | English | Chinese. Durations are planning allowances.
+export const copy = `Peta Pulau Pinang · Lima laluan dari George Town|Penang travel map · Five routes from George Town|槟城旅行地图 · 从乔治市出发的五条路线
+Pilih jalan kaki dari Muzium Terbalik atau luangkan sehari di bukit, pesisir utara atau Balik Pulau. Bandingkan masa dan tiket.|Choose a walk from the Upside Down Museum or a day in the hills, on the north coast or in Balik Pulau. Compare travel times and tickets.|从颠倒博物馆出发，比较老城步行、海滨、升旗山、亲子花园和浮罗山背五条路线的交通、用时与门票，选好半天或一天行程。
+Ada dua jam selepas Muzium Terbalik? Teruskan ke seni jalanan atau pilih angin laut di Padang Kota. Asingkan sehari untuk satu destinasi di luar bandar. Anggaran termasuk perjalanan pergi balik dari George Town, rehat dan masa menunggu.|Two hours after the Upside Down Museum? Follow the murals or catch the sea breeze on the Esplanade. Save a separate day for each trip out of town. Estimates include travel back to George Town, breaks and queues.|逛完颠倒博物馆只剩两小时？顺路去找壁画，或到旧关仔角吹海风。山林、北岸花园与西南乡间各留一天，别把跨岛车程塞进老城散步。下列预算含乔治市往返、休息和等候。
+Utara di atas · Skema kawasan, bukan skala jalan. Pilih nombor untuk melihat urutan.|North up · Area sketch, not to scale. Choose a number for the stops.|上北下南 · 分区示意，非等比例导航。按编号查看各站。
+Sebelum bertolak|Before you go|行前准备
+Bawa wang kecil ke pasar dan kad untuk tiket. Simpan peta luar talian, salinan pasport, syarat visa mengikut kewarganegaraan dan butiran insurans. Bawa penyesuai G. Minta izin sebelum mengambil gambar orang. Kecemasan 999.|Carry small notes for markets and a card for tickets. Save offline maps, passport copies, visa rules for your nationality and insurance details. Pack a type G adapter. Ask before photographing people. In an emergency call 999.|市场备零钱，购票带银行卡。离线保存地图、护照副本、对应国籍的签证要求和保险资料，带英标 G 型转换插头。拍人先征求同意，紧急求助拨 999。
+Soalan lazim|Common questions|常见问题
+Boleh berjalan tanpa kereta?|Can I skip the car?|不租车怎么走？
+Pilih 1 atau 3. Semak bas Rapid Penang untuk perjalanan jauh dan tetapkan tempat pulang sebelum ke kampung.|Walk 1 or 3. Check Rapid Penang for longer legs and arrange a pickup before visiting the village.|选 1 或 3 步行。长途先查 Rapid Penang，去渔村前约定返程接车点。
+Jika hujan lebat?|What if it pours?|下大雨怎么办？
+Tangguhkan bukit dan benteng laut. Semak waktu muzium sebelum ke Lebuh Kimberley.|Postpone the hill and seawall. Check museum hours before heading to Lebuh Kimberley.|延后登山和海堤散步，先查博物馆开放时间再去汕头街。
+Bolehkah anak kecil berehat di laluan 4?|Can young children take a break on route 4?|带幼儿怎样减量？
+Langkau taman rempah dan terus ke Entopia. Beri masa untuk makan sebelum pulang.|Skip the spice garden and go straight to Entopia. Leave time for lunch before returning.|跳过香料园直奔蝴蝶公园，午餐后再回城。
+Tiket kereta api termasuk The Habitat?|Does the train ticket cover The Habitat?|缆车票含雨林园吗？
+Bajetkan dua tiket berasingan. Jika kereta api ditutup, pilih laluan bandar.|Budget for separate tickets. If the railway closes, choose a city walk.|按两份独立门票预算。缆车停运时改走市区线。`.split('\n')
+export const routes = [
+ ['#a63428','Chowrasta · Warisan|Chowrasta · Heritage|周打石 · 人文','/street-art-combo/',
+ '3–4 jam berjalan. Mulakan sebelum panas dan semak waktu muzium sebelum membeli tiket.|3–4 hours on foot. Start before the heat and check museum hours before buying tickets.|步行 3–4 小时。趁凉逛市集，先核对博物馆开门时间再买票。',
+ 'Pasar Chowrasta · Pagi 30 min, masuk percuma. Cari jeruk di tingkat bawah.|Chowrasta Market · Morning, 30 min. Free entry. Look for pickled fruit downstairs.|周打石市场 · 早晨免费逛 30 分钟，先看底层的腌水果摊。',
+ 'Muzium Terbalik · Jalan 5–10 min. Lewat pagi 45–60 min, bertiket. Ambil gambar berkumpulan dahulu.|Upside Down Museum · Walk 5–10 min. Late morning, 45–60 min, ticketed. Take the group shot first.|颠倒博物馆 · 步行 5–10 分钟，上午稍晚购票入馆，留 45–60 分钟，先拍全家合照。',
+ 'Lebuh Armenian · Jalan 10–15 min. Sebelum makan tengah hari 30 min, mural percuma. Pulang ke muzium 15 min.|Armenian Street · Walk 10–15 min. Allow 30 min before lunch for free murals. Walk back to the museum in 15 min.|打铜仔街 · 步行 10–15 分钟，午饭前留 30 分钟免费看壁画，走回馆前约 15 分钟。'],
+ ['#176349','Bukit Bendera · Hutan|Penang Hill · Forest|升旗山 · 生态','https://book.thehabitat.my/tours/malaysia/penang/standard-entrance-pass',
+ '5–7 jam. Semak operasi kereta api dahulu. Jika berkabus, perhatikan paku pakis di tepi denai.|5–7 hours. Check the railway first. In mist, look for ferns along the trail.|5–7 小时。先查缆车运行公告，起雾时把注意力移到步道旁的蕨类。',
+ 'Stesen bawah · Kereta 25–45 min awal pagi. Sediakan 30–60 min untuk tiket dan beratur.|Lower Station · Drive 25–45 min early in the morning. Allow 30–60 min for tickets and queues.|升旗山下站 · 清晨乘车 25–45 分钟，留 30–60 分钟购票排队。',
+ 'Stesen atas · Naik kereta api 5–10 min. Luangkan 20 min pagi di luar stesen tanpa tiket tambahan.|Upper Station · Ride the funicular 5–10 min. Spend 20 min outside the station in the morning at no extra charge.|山顶站 · 缆车上行约 5–10 分钟。上午留 20 分钟在站外眺望，无须另购票。',
+ 'The Habitat · Jalan 10–20 min. Sebelum tengah hari 90–120 min, tiket berasingan. Sediakan 2 jam untuk turun dan pulang.|The Habitat · Walk 10–20 min. Start before noon, 90–120 min, separate admission. Reserve two hours for the descent and ride back.|The Habitat 雨林园 · 步行 10–20 分钟，中午前另购票入园，沿林间栈道走 90–120 分钟。留两小时下山回城。'],
+ ['#15578d','Padang Kota · Laut|Esplanade · Seafront|旧关仔角 · 滨海','/george-town-unesco/',
+ '2–3 jam berjalan di timur laut pusat bandar. Tiada tempahan untuk bahagian luar. Ikut lencongan jika laluan ditutup.|2–3 hours on foot northeast of the museum. No booking for exteriors. Follow signed diversions during works.|从馆往东北步行往返 2–3 小时。全程看外景免预约，遇施工按路牌绕行。',
+ 'Dewan Bandaraya · Jalan 20–30 min dari muzium. Petang 15 min, lihat muka bangunan putih dari jalan awam.|City Hall · Walk 20–30 min from the museum. Late afternoon, 15 min for the white façade from the public street.|市政厅 · 从馆步行 20–30 分钟，下午稍晚在公共街道看白色外墙，留 15 分钟。',
+ 'Benteng laut Padang Kota · Jalan 3–5 min. Petang 25 min, lihat kapal dari laluan awam.|Esplanade seawall · Walk 3–5 min. Spend 25 min watching ships from the public promenade before dusk.|旧关仔角海堤 · 步行 3–5 分钟，傍晚在公共步道看船，留 25 分钟。',
+ 'Kota Cornwallis · Jalan ke timur 5–10 min. Lihat tembok luar 20 min sebelum gelap. Kembali 25–35 min.|Fort Cornwallis · Walk east 5–10 min. View the outer walls for 20 min before dark. Walk back in 25–35 min.|康华丽堡 · 向东步行 5–10 分钟，天黑前留 20 分钟看外围城墙，步行回馆 25–35 分钟。'],
+ ['#763c88','Teluk Bahang · Keluarga|Teluk Bahang · Families|直落巴巷 · 亲子','https://www.entopia.com/',
+ '6–8 jam di pantai utara. Semak kedua-dua tiket dan tempah lawatan berpandu jika perlu. Jangan berjalan di selekoh jalan pantai.|6–8 hours on the north coast. Check both admissions and reserve a guide if needed. Avoid walking the coastal bends.|北岸 6–8 小时。两园分别查票，想听导览先预约。沿海弯道不宜带孩子步行转场。',
+ 'Tropical Spice Garden · Kereta 45–75 min pagi. Ikut denai rempah 60–90 min, bertiket.|Tropical Spice Garden · Drive 45–75 min in the morning. Allow 60–90 min for the spice trails, ticketed.|热带香料园 · 早上乘车 45–75 分钟，购票后留 60–90 分钟沿小径辨认香料。',
+ 'Entopia Natureland · Kereta 10–20 min. Lewat pagi 60 min melihat rama-rama, tiket Entopia.|Entopia Natureland · Drive 10–20 min. Late morning, 60 min for butterflies with Entopia admission.|Entopia 自然园 · 乘车 10–20 分钟，上午稍晚持蝴蝶公园门票观蝶 60 分钟。',
+ 'The Cocoon · Jalan dalam taman 5–10 min, tiket sama. Tengah hari 45–60 min di dalam. Kereta balik 50–90 min.|The Cocoon · Walk 5–10 min inside the park, same ticket. Spend 45–60 min indoors at midday. Drive back in 50–90 min.|The Cocoon 探索馆 · 园内步行 5–10 分钟，同一张票。中午留 45–60 分钟看室内展，回城乘车 50–90 分钟。'],
+ ['#8a520d','Balik Pulau · Kampung|Balik Pulau · Countryside|浮罗山背 · 乡野','https://www.mypenang.gov.my/view_directory.php?id=MzIrTmRiV0Q5MC90VjkzdjhPMlZ2UT09',
+ '5–6 jam ke barat daya. Tempah kereta pergi balik. Ketiga-tiga persinggahan awam ini percuma.|5–6 hours southwest. Arrange a round-trip ride. All three public stops are free.|往西南留 5–6 小时。提前约往返车，三个公共区域均免费。',
+ 'Pasar Awam Balik Pulau · Kereta 45–75 min. Pagi 40 min untuk hasil tempatan dan sarapan.|Balik Pulau Public Market · Drive 45–75 min. Spend 40 min in the morning browsing produce and finding breakfast.|浮罗山背公共市场 · 乘车 45–75 分钟，早上留 40 分钟看本地蔬果、吃早餐。',
+ 'Air pancut Balik Pulau · Kereta 5–10 min. Lewat pagi 15 min melihat bulatan dari kaki lima.|Balik Pulau fountain · Drive 5–10 min. Late morning, 15 min to see the roundabout from the pavement.|浮罗山背喷泉 · 乘车 5–10 分钟。上午稍晚在人行道看环岛喷泉，留 15 分钟。',
+ 'Kampung nelayan Pulau Betong · Kereta 15–25 min. Sebelum makan tengah hari 30–45 min di jalan tepi sungai. Elakkan jeti kerja. Pulang 60–90 min.|Pulau Betong fishing village · Drive 15–25 min. Before lunch spend 30–45 min along the riverside street. Keep off working jetties. Return in 60–90 min.|浮罗勿洞渔村 · 乘车 15–25 分钟。午餐前沿河边街道走 30–45 分钟，避开作业码头。乘车回城 60–90 分钟。']
+]
