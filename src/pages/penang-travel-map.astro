@@ -13,6 +13,16 @@ const [descMs,descEn,descZh]=copy[1].split('|')
 const paths=[[216,151,251,143],[131,156,165,137],[236,95,259,109],[54,76,99,49],[81,270,110,216]]
 const alt='Laut di timur laut, warisan di George Town, hutan di barat bandar, keluarga di barat laut dan kampung di barat daya.|The seafront lies northeast of historic George Town, forest to the west, family gardens northwest and villages southwest.|乔治市人文线东北是海滨，向西是山林，西北是亲子花园，西南是乡野。'
 const labels=['Seni jalanan|Street art walk|壁画步行攻略','The Habitat','George Town UNESCO','Entopia','Pulau Betong']
+const tourUrl = 'https://www.viator.com/tours/Penang-Island/Penang-Half-Day-Tour-With-Upside-down-House-Admission-Ticket/d50882-38355P471?pid=P00339361&mcid=42383&medium=link&campaign=terbalikpenang-com'
+const tour = [
+ 'Jalan sendiri atau pilih kereta persendirian?|Walk independently or hire a private car?|自己步行，还是包车游城？',
+ 'Untuk muzium sahaja, beli tiket masuk sendiri. Pasar dan mural di atas boleh dikunjungi secara percuma. Pilih lawatan berasingan ini jika anda mahu melawat beberapa kawasan dengan kereta.|If you only want the museum, buy admission separately. The market and murals above are free to visit. Consider this separate tour if you want to cover more ground by car.|只想逛博物馆，可以单独买门票。上面的市场和街头壁画可免费参观。若还想坐车串游其他街区，可以考虑下面的独立行程。',
+ 'Lawatan bandar kira-kira 5 jam ini termasuk kereta persendirian berhawa dingin dan tiket muzium. Masa di muzium, kuil, bandar lama dan Coffee Tree dianggarkan 30 minit setiap hentian. Pemandu berbahasa Inggeris mungkin bukan pemandu pelancong berlesen.|This roughly five-hour city tour includes a private air-conditioned vehicle and museum admission. Allow about 30 minutes per stop at the museum, temples, old town and Coffee Tree. The English-speaking driver may not be a licensed guide.|市区游约 5 小时，含私人空调车及颠倒博物馆门票。博物馆、寺庙、老城和 Coffee Tree 等站各约 30 分钟。司机会说英语，未必是持证导游。',
+ 'Jemputan dari hotel dalam lingkungan 1 km dari pusat George Town atau di pelabuhan atau tempat pertemuan terpilih. Lokasi lain mungkin dikenakan caj. Tidak sesuai untuk kerusi roda.|Pickup covers hotels within 1 km of central George Town or selected port or meeting points. Other locations may cost extra. The tour is not wheelchair accessible.|可从乔治市中心 1 公里范围内的酒店或指定港口、集合点上车，其他地点可能加费。行程不提供轮椅无障碍服务。',
+ 'Caj tambahan 30% pada musim puncak atau cuti. Makanan dan tip tidak termasuk. Masa tambahan dan aktiviti tambahan dikenakan bayaran. Semak jumlah akhir dan waktu jemputan sebelum menempah.|A 30% surcharge applies during peak periods or holidays. Meals and tips are excluded. Overtime and extra activities cost more. Check the final total and pickup time before booking.|旺季或节假日加收 30%。餐食及小费不含在内，超时和额外活动另收费。预订前请核对最终总价和接车时间。',
+ 'Tempahan melalui pautan ini mungkin memberi kami komisen. Viator menjual lawatan bandar ini. Ini bukan kaunter tiket rasmi muzium.|We may earn a commission if you book through this link. Viator offers the city tour. This is not the museum’s official ticket office.|通过此链接预订，本站可能获得佣金。Viator 提供的是市区游预订，并非博物馆官方售票入口。',
+ 'Semak harga di Viator|Check tour prices on Viator|在 Viator 查看市区游价格'
+]
 ---
 <BaseLayout {titleMs} {titleEn} {titleZh} {descMs} {descEn} {descZh} image="">
  <SiteHeader/>
@@ -38,6 +48,12 @@ const labels=['Seni jalanan|Street art walk|壁画步行攻略','The Habitat','G
  <p {...t(intro)}>{first(intro)}</p>
  <ol>{stops.map(stop=><li {...t(stop)}>{first(stop)}</li>)}</ol>
  <a href={href} {...(i===0?t(labels[i]):{})}>{first(labels[i])}</a>
+ {i===0 && <aside class="city-tour" aria-labelledby="tour-heading">
+   <h3 id="tour-heading" {...t(tour[0])}>{first(tour[0])}</h3>
+   {tour.slice(1,5).map(line=><p {...t(line)}>{first(line)}</p>)}
+   <p id="tour-disclosure" {...t(tour[5])}>{first(tour[5])}</p>
+   <a class="tour-link" href={tourUrl} rel="sponsored" aria-describedby="tour-disclosure" {...t(tour[6])}>{first(tour[6])}</a>
+ </aside>}
  </section>)}
  <section><h2 {...t(copy[4])}>{first(copy[4])}</h2>
  <p {...t(copy[5])}>{first(copy[5])}</p>
@@ -67,4 +83,11 @@ a{min-height:48px;display:flex;align-items:center;gap:.75rem;font-weight:bold;te
 :global(body:has(#r0) .lang-switcher button){min-height:48px;min-width:48px}
 :global(body:has(#r0) :focus-visible){outline:3px solid #db7622;outline-offset:3px}
 @media(max-width:700px){figure{grid-template-columns:1fr}}
+.city-tour{margin-top:1.2rem;padding:clamp(1rem,4vw,2rem);background:var(--paper-deep);border-top:4px solid var(--coral);color:var(--ink)}
+.city-tour h3{font:400 clamp(1.55rem,3vw,2.2rem)/1.25 var(--serif)}
+#tour-disclosure{font-size:.95rem;font-weight:600}
+.city-tour .tour-link{box-sizing:border-box;min-height:64px;width:320px;max-width:100%;justify-content:center;text-align:center;text-decoration:none;font-size:17px;font-weight:700;line-height:1.35;padding:8px 12px;color:white;background:#173b63}
+.city-tour .tour-link:hover{background:#112b49}
+.city-tour .tour-link:focus-visible{outline:3px solid #9d3124;outline-offset:4px}
+@media(max-width:700px){.city-tour .tour-link{width:100%}}
 </style>
