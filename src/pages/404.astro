@@ -19,7 +19,7 @@ const t = {
   title_em: { ms: "terbalik", en: "flipped upside down", zh: "颠倒" },
   title_suffix: { ms: " terlalu jauh.", en: " too far.", zh: "太远了。" },
   button: { ms: "Kembali ke panduan", en: "Back to the guide", zh: "返回景点指南" },
-  footer_nonprofit: { ms: "Laman web ini adalah projek panduan maklumat pelawat bebas dan bukan untung. Tiada pertalian dengan mana-mana agensi kerajaan atau organisasi rasmi.", en: "This website is an independent, non-profit visitor information guide project. It is not affiliated with any government agency or official organization.", zh: "本网站为一个独立的非营利游客信息指南项目，与任何政府机构或官方组织均无隶属关系。" },
+  footer_nonprofit: {"ms": "Panduan pelawat bebas tanpa hubungan rasmi dengan muzium atau kerajaan. Paparan iklan tidak diaktifkan.", "en": "Independent visitor guide with no official museum or government affiliation. Ad delivery is disabled.", "zh": "独立游客指南，与博物馆及政府机构无隶属关系。广告展示未启用。"},
   footer_sources_prefix: {"ms": "Rujukan perancangan: ", "en": "Planning references: ", "zh": "行程参考："},
   footer_sources_sep1: { ms: "、", en: ", ", zh: "、" },
   footer_sources_sep2: { ms: " dan ", en: " and ", zh: "与" },
@@ -33,7 +33,7 @@ const t = {
   footer_legal_cookies: { ms: "Tetapan Cookie", en: "Cookie Settings", zh: "Cookie 设置" },
   footer_copyright: { ms: `© 2026 ${projectName}. Hak cipta terpelihara.`, en: `© 2026 ${projectName}. All rights reserved.`, zh: `© 2026 ${projectName}。保留所有权利。` },
   footer_image_heading: { ms: "Pernyataan hak cipta gambar", en: "Image copyright notice", zh: "图片产权声明" },
-  footer_image_note: {"ms": "Gambar disampaikan sebagai aset laman. Hak cipta kekal milik pemilik masing-masing; tiada lesen baharu didakwa.", "en": "Images are served as site assets. Copyright remains with the respective owners; no new licence is asserted.", "zh": "图片作为网站资源提供，版权归各自所有者；本站不新增授权声明。"},
+  footer_image_note: {"ms": "Hak cipta imej kekal pada pemiliknya. Foto jalan oleh philip.mallis, CC BY-SA 2.0.", "en": "Image rights remain with their owners. Street photos by philip.mallis, CC BY-SA 2.0.", "zh": "图片版权归各自权利人。街景摄影 philip.mallis，采用 CC BY-SA 2.0。"},
   footer_to_top: { ms: "Ke atas ↑", en: "Back to top ↑", zh: "回到顶部 ↑" }
 };
 ---
@@ -100,6 +100,7 @@ const t = {
       <div class="footer-image-col">
         <p class="footer-heading" data-i18n="footer_image_heading" data-ms={t.footer_image_heading.ms} data-en={t.footer_image_heading.en} data-zh={t.footer_image_heading.zh}>{t.footer_image_heading.ms}</p>
         <p class="footer-image-note" data-i18n="footer_image_note" data-ms={t.footer_image_note.ms} data-en={t.footer_image_note.en} data-zh={t.footer_image_note.zh}>{t.footer_image_note.ms}</p>
+        <a class="footer-to-top" href="/terms/#photo-sources"><span data-i18n="image_sources" data-ms="Sumber foto dan lesen" data-en="Photo sources and licence" data-zh="照片来源与许可">Sumber foto dan lesen</span></a>
         <a class="footer-to-top" href="#atas" data-i18n="footer_to_top" data-ms={t.footer_to_top.ms} data-en={t.footer_to_top.en} data-zh={t.footer_to_top.zh}>{t.footer_to_top.ms}</a>
       </div>
     </div>

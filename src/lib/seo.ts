@@ -69,7 +69,6 @@ export function attractionSchema(siteUrl: URL) {
     url: pageURL,
     description:
       "Interactive upside-down illusion museum inside a traditional shophouse on Lebuh Kimberley, George Town, Penang — themed Nyonya-style rooms for creative photography.",
-    image: new URL("/upside-down-museum-exterior.jpg", siteUrl).toString(),
     address: {
       "@type": "PostalAddress",
       streetAddress: "45, Lebuh Kimberley",

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const projectName = "Upside Down Museum Guide";
-const lastUpdated = "2026年8月";
+const lastUpdated = "2026年12月";
 const cityHall = "槟岛市政厅（Penang Island City Council, Majlis Bandaraya Pulau Pinang）";
 const tourismOffice = "槟城旅游局（Penang Global Tourism）";
 const nationalTourism = "马来西亚旅游、艺术与文化部（Ministry of Tourism, Arts & Culture Malaysia, MOTAC）";
@@ -15,7 +15,7 @@ const t = {
   nav_rancang: { ms: "Rancang", en: "Plan", zh: "出行规划" },
   nav_sekitar: { ms: "Sekitar", en: "Nearby", zh: "周边推荐" },
   nav_soalan: { ms: "Soalan", en: "FAQ", zh: "常见问题" },
-  hero_eyebrow: { ms: "Pernyataan Undang-Undang · Ogos 2026", en: "Legal Notice · August 2026", zh: "法律声明 · 2026年8月" },
+  hero_eyebrow: { ms: "Pernyataan Undang-Undang · Disember 2026", en: "Legal Notice · December 2026", zh: "法律声明 · 2026年12月" },
   hero_title_part_a: { ms: "Tetapan ", en: "Cookie ", zh: "Cookie" },
   hero_title_part_b: { ms: "Cookie", en: "Settings", zh: "设置" },
   hero_intro_ms: { ms: `Halaman ini menerangkan tetapan Cookie bagi ${projectName} dan cara kami menggunakan teknologi serupa. Anda boleh menguruskan keutamaan anda di sini dan menukar status persetujuan pada bila-bila masa. Menyahaktifkan sebahagian Cookie mungkin menjejaskan sebahagian fungsi tapak web.`, en: `This page explains the Cookie settings for ${projectName} and how we use similar technologies. You can manage your preferences here and change your consent status at any time. Disabling some Cookies may affect parts of the website experience.`, zh: `本页面说明 ${projectName} Cookie 设置说明以及我们如何使用类似技术。您可以在此管理您的偏好设置，随时更改同意状态。禁用部分 Cookie 可能影响网站的部分功能体验。` },
@@ -46,15 +46,15 @@ const t = {
   cookie_th_provider: { ms: "Pembekal", en: "Provider", zh: "提供方" },
   contact_project: { ms: "Nama projek", en: "Project name", zh: "项目名称" },
   contact_nature: { ms: "Sifat projek", en: "Project nature", zh: "项目性质" },
-  contact_nature_val: { ms: "Panduan maklumat pelawat bebas bukan untung", en: "Independent non-profit visitor guide", zh: "独立非营利游客信息指南" },
+  contact_nature_val: {"ms": "Panduan pelawat bebas", "en": "Independent visitor guide", "zh": "独立游客指南"},
   contact_email: { ms: "Emel sokongan", en: "Contact email", zh: "联系邮箱" },
   contact_sources: { ms: "Sumber rujukan maklumat", en: "Reference sources", zh: "信息参考来源" },
   contact_policies: { ms: "Polisi berkaitan", en: "Related policies", zh: "配套政策" },
-  closing_tagline: { ms: "Bebas · Bukan untung · Berorientasikan komuniti", en: "Independent · Non-profit · Community-driven", zh: "独立 · 非盈利 · 社区导向" },
+  closing_tagline: {"ms": "Bebas · Untuk komuniti", "en": "Independent · Community-focused", "zh": "独立 · 服务社区"},
   closing_title_a: { ms: "Kembali ke ", en: "Back to the ", zh: "返回" },
   closing_title_b: { ms: "laman utama", en: "homepage", zh: "首页" },
   closing_button: { ms: "Lihat panduan pelancongan", en: "Browse the guide", zh: "浏览景点指南" },
-  footer_nonprofit: { ms: "Laman web ini adalah projek panduan maklumat pelawat bebas dan bukan untung. Tiada pertalian dengan mana-mana agensi kerajaan atau organisasi rasmi.", en: "This website is an independent, non-profit visitor information guide project. It is not affiliated with any government agency or official organization.", zh: "本网站为一个独立的非营利游客信息指南项目，与任何政府机构或官方组织均无隶属关系。" },
+  footer_nonprofit: {"ms": "Panduan pelawat bebas tanpa hubungan rasmi dengan muzium atau kerajaan. Paparan iklan tidak diaktifkan.", "en": "Independent visitor guide with no official museum or government affiliation. Ad delivery is disabled.", "zh": "独立游客指南，与博物馆及政府机构无隶属关系。广告展示未启用。"},
   footer_sources_prefix: {"ms": "Rujukan perancangan: ", "en": "Planning references: ", "zh": "行程参考："},
   footer_sources_sep1: { ms: "、", en: ", ", zh: "、" },
   footer_sources_sep2: { ms: " dan ", en: " and ", zh: "与" },
@@ -68,7 +68,7 @@ const t = {
   footer_legal_cookies: { ms: "Tetapan Cookie", en: "Cookie Settings", zh: "Cookie 设置" },
   footer_copyright: { ms: `© 2026 ${projectName}. Hak cipta terpelihara.`, en: `© 2026 ${projectName}. All rights reserved.`, zh: `© 2026 ${projectName}。保留所有权利。` },
   footer_image_heading: { ms: "Pernyataan hak cipta gambar", en: "Image copyright notice", zh: "图片产权声明" },
-  footer_image_note: {"ms": "Gambar disampaikan sebagai aset laman. Hak cipta kekal milik pemilik masing-masing; tiada lesen baharu didakwa.", "en": "Images are served as site assets. Copyright remains with the respective owners; no new licence is asserted.", "zh": "图片作为网站资源提供，版权归各自所有者；本站不新增授权声明。"},
+  footer_image_note: {"ms": "Hak cipta imej kekal pada pemiliknya. Foto jalan oleh philip.mallis, CC BY-SA 2.0.", "en": "Image rights remain with their owners. Street photos by philip.mallis, CC BY-SA 2.0.", "zh": "图片版权归各自权利人。街景摄影 philip.mallis，采用 CC BY-SA 2.0。"},
   footer_to_top: { ms: "Ke atas ↑", en: "Back to top ↑", zh: "回到顶部 ↑" }
 };
 ---
@@ -87,7 +87,7 @@ const t = {
     "@type": "WebPage",
     name: "Tetapan Cookie / Cookie Settings / Cookie 设置",
     description: `${projectName} — Tetapan Cookie 3 bahasa`,
-    lastReviewed: "2026-08-17",
+    lastReviewed: "2026-12-29",
     mainEntity: { "@type": "CreativeWork", name: "Cookie Settings" }
   })} />
   <header class="site-header" id="atas">
@@ -253,7 +253,7 @@ const t = {
                 </label>
               </div>
               <div class="cookie-card-body">
-                <p>它们用于展示与您兴趣相关的广告并衡量广告活动的有效性。我们默认<em>不启用</em>此类 Cookie，且本项目作为非营利信息平台，不参与任何付费广告投放网络。</p>
+                <p><span data-i18n="ad_cookies" data-ms="Kuki ini menyokong iklan dan pengukuran. Laman ini tidak mengaktifkan iklan atau kuki iklan. Maklumat pengesahan penerbit tidak memuatkan skrip iklan." data-en="These cookies support ad delivery and measurement. Ads and advertising cookies are disabled. Publisher verification does not load the ad script." data-zh="它们用于展示与您兴趣相关的广告并衡量广告活动的有效性。本站未启用广告展示或广告 Cookie。发布商验证信息不会加载广告脚本。">Kuki ini menyokong iklan dan pengukuran. Laman ini tidak mengaktifkan iklan atau kuki iklan. Maklumat pengesahan penerbit tidak memuatkan skrip iklan.</span></p>
                 <table class="cookie-table">
                   <thead><tr>
                     <th data-i18n="cookie_th_name_4" data-ms={t.cookie_th_name.ms} data-en={t.cookie_th_name.en} data-zh={t.cookie_th_name.zh}>{t.cookie_th_name.ms}</th>
@@ -392,6 +392,7 @@ const t = {
       <div class="footer-image-col">
         <p class="footer-heading" data-i18n="footer_image_heading" data-ms={t.footer_image_heading.ms} data-en={t.footer_image_heading.en} data-zh={t.footer_image_heading.zh}>{t.footer_image_heading.ms}</p>
         <p class="footer-image-note" data-i18n="footer_image_note" data-ms={t.footer_image_note.ms} data-en={t.footer_image_note.en} data-zh={t.footer_image_note.zh}>{t.footer_image_note.ms}</p>
+        <a class="footer-to-top" href="/terms/#photo-sources"><span data-i18n="image_sources" data-ms="Sumber foto dan lesen" data-en="Photo sources and licence" data-zh="照片来源与许可">Sumber foto dan lesen</span></a>
         <a class="footer-to-top" href="#atas" data-i18n="footer_to_top" data-ms={t.footer_to_top.ms} data-en={t.footer_to_top.en} data-zh={t.footer_to_top.zh}>{t.footer_to_top.ms}</a>
       </div>
     </div>

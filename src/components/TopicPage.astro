@@ -31,11 +31,7 @@ const siteUrl = Astro.site as URL;
 const path = Astro.url.pathname;
 
 const cluster = CLUSTER_LABELS[topic.group];
-const heroAlt = {
-  ms: "Ruang tema songsang di dalam Muzium Terbalik Pulau Pinang",
-  en: "An inverted themed room inside Upside Down Museum Penang",
-  zh: "槟城颠倒博物馆内的倒置主题场景",
-};
+const heroAlt = {"ms": "Pemandangan siang di Lebuh Kimberley", "en": "Daytime street view along Lebuh Kimberley", "zh": "金伯利街白天的街景"};
 
 // Other topics in the same cluster, for internal linking.
 const related = TOPICS.filter((t) => t.group === topic.group && t.slug !== topic.slug).slice(0, 6);
@@ -93,8 +89,8 @@ const df = "ms" as const;
         <h1 id="tajuk-topik" data-i18n="topic_h1" data-ms={topic.ms.h1} data-en={topic.en.h1} data-zh={topic.zh.h1}>{topic.ms.h1}</h1>
         <p class="topic-lead" data-i18n="topic_lead" data-ms={topic.ms.lead} data-en={topic.en.lead} data-zh={topic.zh.lead}>{topic.ms.lead}</p>
       </div>
-      <div class="topic-hero-visual" aria-hidden="true">
-        <img src="/upside-down-museum-room.jpg" data-i18n="topic_hero_alt" data-ms={heroAlt.ms} data-en={heroAlt.en} data-zh={heroAlt.zh} alt={heroAlt.ms} loading="lazy" />
+      <div class="topic-hero-visual">
+        <img src="/kimberley-street.jpg" data-i18n="topic_hero_alt" data-ms={heroAlt.ms} data-en={heroAlt.en} data-zh={heroAlt.zh} alt={heroAlt.ms} loading="lazy" />
         <div class="corner-frame"></div>
       </div>
     </section>

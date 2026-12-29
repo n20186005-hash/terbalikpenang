@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const projectName = "Upside Down Museum Guide";
-const lastUpdated = "2026年8月";
+const lastUpdated = "2026年12月";
 const cityHall = "槟岛市政厅（Penang Island City Council, Majlis Bandaraya Pulau Pinang）";
 const tourismOffice = "槟城旅游局（Penang Global Tourism）";
 const nationalTourism = "马来西亚旅游、艺术与文化部（Ministry of Tourism, Arts & Culture Malaysia, MOTAC）";
@@ -15,7 +15,7 @@ const t = {
   nav_rancang: { ms: "Rancang", en: "Plan", zh: "出行规划" },
   nav_sekitar: { ms: "Sekitar", en: "Nearby", zh: "周边推荐" },
   nav_soalan: { ms: "Soalan", en: "FAQ", zh: "常见问题" },
-  hero_eyebrow: { ms: "Pernyataan Undang-Undang · Ogos 2026", en: "Legal Notice · August 2026", zh: "法律声明 · 2026年8月" },
+  hero_eyebrow: { ms: "Pernyataan Undang-Undang · Disember 2026", en: "Legal Notice · December 2026", zh: "法律声明 · 2026年12月" },
   hero_title_part_a: { ms: "Terma ", en: "Terms of ", zh: "服务" },
   hero_title_part_b: { ms: "Perkhidmatan", en: "Service", zh: "条款" },
   hero_intro_ms: { ms: `Selamat datang ke ${projectName}. Sila baca Terma Perkhidmatan berikut dengan teliti sebelum menggunakan laman web ini. Dengan melawat, melayari atau menggunakan sebarang kandungan di laman web ini, anda dianggap telah membaca, memahami dan bersetuju untuk terikat oleh terma-terma ini. Jika anda tidak bersetuju dengan mana-mana terma, sila hentikan penggunaan laman web ini dengan segera.`, en: `Welcome to ${projectName}. Please read the following Terms of Service carefully before using this website. By visiting, browsing or using any content on this website, you are deemed to have read, understood and agreed to be bound by these terms. If you do not agree to any terms, please cease use of this website immediately.`, zh: `欢迎访问 ${projectName}。请在使用本网站前仔细阅读以下服务条款。访问、浏览或使用本网站任何内容，即表示您已阅读、理解并同意受本条款约束。如您不同意任何条款，请立即停止使用本网站。` },
@@ -45,12 +45,12 @@ const t = {
   card_ga_desc: {"ms": "Google Analytics hanya dimuatkan selepas pilihan analitik dibenarkan dalam Tetapan Cookie. Google boleh memproses maklumat peranti dan lawatan menurut polisinya.", "en": "Google Analytics loads only after analytics is allowed in Cookie Settings. Google may process device and visit information under its policy.", "zh": "仅在Cookie设置中允许分析后加载Google Analytics。Google可能按其政策处理设备与访问数据。"},
   card_ga_link: { ms: "Lihat penjelasan Google Analytics", en: "View Google Analytics info", zh: "查看 Google Analytics 说明" },
   card_img_label: { ms: "Sumber Imej", en: "Images", zh: "图片资源" },
-  card_img_desc: {"ms": "Gambar dimuatkan daripada aset laman ini. Tiada permintaan gambar kepada Unsplash dalam versi ini.", "en": "Images load from this site’s assets. This version makes no image requests to Unsplash.", "zh": "图片从本站资源加载，本版本不向Unsplash请求图片。"},
-  card_img_link: { ms: "Lihat Dasar Privasi Unsplash", en: "View Unsplash Privacy Policy", zh: "查看 Unsplash 隐私政策" },
+  card_img_desc: {"ms": "Gambar dimuatkan dari laman ini. Pautan sumber membuka Wikimedia Commons.", "en": "Images load locally. Source links open Wikimedia Commons.", "zh": "图片从本站加载，来源链接可前往维基共享资源。"},
+  card_img_link: {"ms": "Kredit dan lesen foto", "en": "Photo credits and licences", "zh": "照片署名与许可"},
   card_design_label: { ms: "Reka Bentuk Laman", en: "Website Design", zh: "网站设计" },
   card_design_desc: { ms: `Reka bentuk susun atur, struktur halaman, sistem visual, skema warna, seni bina maklumat dan kandungan salinan asal di laman web ini adalah hak cipta penyumbang projek ${projectName}, dan dilindungi oleh perjanjian hak cipta antarabangsa dan Akta Hak Cipta 1987 Malaysia.`, en: `The layout design, page structure, visual system, color scheme, information architecture and original written content on this website are copyrighted by the ${projectName} project contributors, protected by international copyright treaties and Malaysia's Copyright Act 1987.`, zh: `本网站的版式设计、页面结构、视觉系统、色彩体系、信息架构及原创文案内容，版权归 ${projectName} 项目贡献者所有，受国际版权条约与马来西亚《1987年版权法》（Copyright Act 1987）保护。` },
   card_photo_label: { ms: "Foto Sebenar", en: "Real Photos", zh: "实景照片" },
-  card_photo_desc: { ms: "Semua foto sebenar yang dipaparkan di laman web ini adalah hak cipta pemilik fotografi asal. Kebanyakan gambar dilesenkan melalui galeri terbuka Unsplash, sebahagian lagi disumbangkan oleh penyumbang dengan atribusi. Dilarang menyiarkan semula atau menggunakan untuk tujuan komersial tanpa kebenaran bertulis daripada pemilik hak.", en: "All real photos displayed on this website are the copyright of their original photographers. Most are licensed via the Unsplash open library; some are donated by attributed contributors. Reproduction or commercial use without written permission from the rights holder is prohibited.", zh: "本网站所展示的所有实景照片，其产权及版权均归原摄影者所有。图片主要通过 Unsplash 开放图库授权使用，另有部分来自贡献者署名授权。未经原权利人书面许可，不得以任何形式转载或商用。" },
+  card_photo_desc: {"ms": "Foto Lebuh Kimberley oleh philip.mallis boleh digunakan secara komersial mengikut CC BY-SA 2.0. Imej dikecilkan dan dipaparkan mengikut bingkai. Versi ini berkongsi lesen yang sama. Bagi bahan lain, dapatkan kebenaran bertulis pemilik melainkan lesen atau undang-undang membenarkannya.", "en": "Lebuh Kimberley photos by philip.mallis permit commercial reuse under CC BY-SA 2.0. Resized copies and display crops retain the same licence. For other material obtain written permission from the rights holder unless the applicable licence or law permits use.", "zh": "金伯利街实景照片由 philip.mallis 拍摄，可依 CC BY-SA 2.0 商用。缩小及按版面取景的版本沿用相同许可。其他材料除适用许可或法律允许外，转载或商用须取得权利人书面许可。"},
   card_gmapst_label: { ms: "Data Peta", en: "Map Data", zh: "地图数据" },
   card_gmapst_desc: { ms: "Penggunaan peta terbenam dan data penentuan lokasi sepenuhnya mematuhi terma perkhidmatan Google Maps/Google Earth dan perjanjian lesen API. Penggunaan lanjut fungsi peta oleh anda tertakluk kepada terma berasingan yang ditetapkan oleh Google.", en: "Use of the embedded map and geolocation data fully complies with the Google Maps/Google Earth Terms of Service and API license agreement. Your further use of the map functionality is subject to separate terms set by Google.", zh: "嵌入式地图与地理定位数据的使用完全遵循 Google Maps/Google Earth 服务条款与 API 许可协议。您对地图功能的进一步使用需同时遵守 Google 单独制定的相关条款。" },
   card_gmapst_link: { ms: "Lihat Terma Google Maps", en: "View Google Maps Terms", zh: "查看 Google Maps 条款" },
@@ -58,14 +58,14 @@ const t = {
   contact_project: { ms: "Nama projek", en: "Project name", zh: "项目名称" },
   contact_last_updated: { ms: "Kemas kini terakhir", en: "Last updated", zh: "最后更新" },
   contact_nature: { ms: "Sifat projek", en: "Project nature", zh: "项目性质" },
-  contact_nature_val: { ms: "Panduan maklumat pelawat bebas bukan untung", en: "Independent non-profit visitor guide", zh: "独立非营利游客信息指南" },
+  contact_nature_val: {"ms": "Panduan pelawat bebas", "en": "Independent visitor guide", "zh": "独立游客指南"},
   contact_email: { ms: "Emel sokongan", en: "Contact email", zh: "联系邮箱" },
   contact_sources: { ms: "Sumber rujukan maklumat", en: "Reference sources", zh: "信息参考来源" },
-  closing_tagline: { ms: "Bebas · Bukan untung · Berorientasikan komuniti", en: "Independent · Non-profit · Community-driven", zh: "独立 · 非盈利 · 社区导向" },
+  closing_tagline: {"ms": "Bebas · Untuk komuniti", "en": "Independent · Community-focused", "zh": "独立 · 服务社区"},
   closing_title_a: { ms: "Kembali ke ", en: "Back to the ", zh: "返回" },
   closing_title_b: { ms: "laman utama", en: "homepage", zh: "首页" },
   closing_button: { ms: "Lihat panduan pelancongan", en: "Browse the guide", zh: "浏览景点指南" },
-  footer_nonprofit: { ms: "Laman web ini adalah projek panduan maklumat pelawat bebas dan bukan untung. Tiada pertalian dengan mana-mana agensi kerajaan atau organisasi rasmi.", en: "This website is an independent, non-profit visitor information guide project. It is not affiliated with any government agency or official organization.", zh: "本网站为一个独立的非营利游客信息指南项目，与任何政府机构或官方组织均无隶属关系。" },
+  footer_nonprofit: {"ms": "Panduan pelawat bebas tanpa hubungan rasmi dengan muzium atau kerajaan. Paparan iklan tidak diaktifkan.", "en": "Independent visitor guide with no official museum or government affiliation. Ad delivery is disabled.", "zh": "独立游客指南，与博物馆及政府机构无隶属关系。广告展示未启用。"},
   footer_sources_prefix: {"ms": "Rujukan perancangan: ", "en": "Planning references: ", "zh": "行程参考："},
   footer_sources_sep1: { ms: "、", en: ", ", zh: "、" },
   footer_sources_sep2: { ms: " dan ", en: " and ", zh: "与" },
@@ -79,7 +79,7 @@ const t = {
   footer_legal_cookies: { ms: "Tetapan Cookie", en: "Cookie Settings", zh: "Cookie 设置" },
   footer_copyright: { ms: `© 2026 ${projectName}. Hak cipta terpelihara.`, en: `© 2026 ${projectName}. All rights reserved.`, zh: `© 2026 ${projectName}。保留所有权利。` },
   footer_image_heading: { ms: "Pernyataan hak cipta gambar", en: "Image copyright notice", zh: "图片产权声明" },
-  footer_image_note: {"ms": "Gambar disampaikan sebagai aset laman. Hak cipta kekal milik pemilik masing-masing; tiada lesen baharu didakwa.", "en": "Images are served as site assets. Copyright remains with the respective owners; no new licence is asserted.", "zh": "图片作为网站资源提供，版权归各自所有者；本站不新增授权声明。"},
+  footer_image_note: {"ms": "Hak cipta imej kekal pada pemiliknya. Foto jalan oleh philip.mallis, CC BY-SA 2.0.", "en": "Image rights remain with their owners. Street photos by philip.mallis, CC BY-SA 2.0.", "zh": "图片版权归各自权利人。街景摄影 philip.mallis，采用 CC BY-SA 2.0。"},
   footer_to_top: { ms: "Ke atas ↑", en: "Back to top ↑", zh: "回到顶部 ↑" }
 };
 ---
@@ -98,7 +98,7 @@ const t = {
     "@type": "WebPage",
     name: "Terma Perkhidmatan / Terms of Service / 服务条款",
     description: `${projectName} — Terma Perkhidmatan 3 bahasa`,
-    lastReviewed: "2026-08-17",
+    lastReviewed: "2026-12-29",
     mainEntity: { "@type": "CreativeWork", name: "Terms of Service" }
   })} />
   <header class="site-header" id="atas">
@@ -143,16 +143,16 @@ const t = {
       <article class="legal-body">
         <section id="guna-kandungan" class="legal-block">
           <div class="section-marker"><span>01</span><i></i><span data-i18n="marker_01" data-ms={t.marker_01.ms} data-en={t.marker_01.en} data-zh={t.marker_01.zh}>{t.marker_01.ms}</span></div>
-          <h2>仅供参考的<em>非营利信息</em>平台。</h2>
-          <p>本网站所有内容——包括文字、图片、排版、数据整理与信息架构——均以公共教育与非营利信息传播为唯一目的。访问与使用本网站，即表示您确认并同意以下各项：</p>
+          <h2><span data-i18n="guide_purpose" data-ms="Panduan untuk merancang lawatan" data-en="Visitor planning guide" data-zh="仅供参考的旅行信息平台。">Panduan untuk merancang lawatan</span></h2>
+          <p>本网站所有内容——包括文字、图片、排版、数据整理与信息架构——均以公共教育与旅行信息传播为唯一目的。访问与使用本网站，即表示您确认并同意以下各项：</p>
           <ul class="bullet-list">
             <li>
               <strong>独立第三方立场</strong>
-              <p>本网站为一个独立的非营利游客信息指南项目，与任何旅游景点运营方、酒店管理集团、政府机构或商业旅游运营商均无直接隶属、合伙、代理或赞助关系。我们不以任何形式接受商业付费内容植入，亦不发布带有佣金导向的推荐链接。</p>
+              <p><span data-i18n="guide_status" data-ms="Panduan ini bebas daripada pengendali pelancongan, hotel dan agensi kerajaan. Maklumat pengesahan penerbit tersedia. Iklan tidak diaktifkan." data-en="This independent guide has no partnership, agency or sponsorship relationship with attraction operators, hotels, government agencies or tour operators. Publisher verification is configured. Ad delivery is disabled." data-zh="本网站为一个独立的游客信息指南，与任何旅游景点运营方、酒店管理集团、政府机构或商业旅游运营商均无直接隶属、合伙、代理或赞助关系。本站已设置广告发布商验证信息，目前未启用广告展示。">Panduan ini bebas daripada pengendali pelancongan, hotel dan agensi kerajaan. Maklumat pengesahan penerbit tersedia. Iklan tidak diaktifkan.</span></p>
             </li>
             <li>
               <strong>个人非商业使用</strong>
-              <p>您可出于个人旅行规划、学术研究或公共教育目的，下载、打印或摘录本网站的文字与图片摘要，但不得用于任何形式的商业产品、付费服务、广告宣传或竞争性内容平台。</p>
+              <p><span data-i18n="guide_reuse" data-ms="Teks asal boleh dipetik untuk perjalanan peribadi, kajian atau pendidikan awam. Penggunaan komersial atau di platform pesaing tidak dibenarkan. Lesen pihak ketiga kekal terpakai dan hak lesen terbuka tidak dihadkan oleh syarat ini." data-en="You may print or quote our original text for personal trip planning, research or public education. Commercial reuse and use on competing platforms are excluded. Third-party works retain their licences. These terms do not restrict open-licence rights." data-zh="您可出于个人旅行规划、学术研究或公共教育目的，下载、打印或摘录本站自有文字摘要，但不得用于任何形式的商业产品、付费服务、广告宣传或竞争性内容平台。第三方作品按各自许可使用。以下本站使用限制不影响开放许可已授予的权利。">Teks asal boleh dipetik untuk perjalanan peribadi, kajian atau pendidikan awam. Penggunaan komersial atau di platform pesaing tidak dibenarkan. Lesen pihak ketiga kekal terpakai dan hak lesen terbuka tidak dihadkan oleh syarat ini.</span></p>
             </li>
             <li>
               <strong>禁止不当使用</strong>
@@ -203,6 +203,16 @@ const t = {
           </div>
           <p class="quiet-note">如您认为本网站任何内容侵犯了您的著作权或其他合法权益，请通过隐私政策页面所列联系邮箱向我们发出权利通知，我们将在核实后 15 个工作日内采取移除或标注等合理措施。</p>
         </section>
+        <section class="legal-block" id="photo-sources" style="overflow-wrap:anywhere">
+          <h2><span data-i18n="image_sources" data-ms="Sumber foto dan lesen" data-en="Photo sources and licence" data-zh="照片来源与许可">Sumber foto dan lesen</span></h2>
+          <p>© philip.mallis · <a style="text-decoration:underline" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Wikimedia Commons</p>
+          <ol><li><a style="text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Heritage_buildings_on_Lebuh_Kimberley_(Kimberley_Street)_in_George_Town,_Penang_-_53783669280.jpg">Heritage buildings on Lebuh Kimberley (Kimberley Street) in George Town, Penang</a></li>
+<li><a style="text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Lebuh_Kimberley_(Kimberley_Street)_in_George_Town,_Penang_-_53783245586.jpg">Lebuh Kimberley (Kimberley Street) in George Town, Penang</a></li>
+<li><a style="text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Hawker_stalls_at_night_on_Lebuh_Kimberley_(Kimberley_Street)_in_George_Town,_Penang_-_53799515524.jpg">Hawker stalls at night on Lebuh Kimberley (Kimberley Street) in George Town, Penang</a></li>
+<li><a style="text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Hawker_stalls_on_Lebuh_Kimberley_(Kimberley_Street)_in_George_Town,_Penang_-_53799428668.jpg">Hawker stalls on Lebuh Kimberley (Kimberley Street) in George Town, Penang</a></li>
+</ol>
+          <p><span data-i18n="photo_reuse" data-ms="Nyatakan pencipta dan sumber, pautkan lesen dan tandakan perubahan. Kongsi adaptasi dengan lesen yang sama. Tiada sokongan tersirat." data-en="Credit the author and source, link the licence and identify changes. Share adaptations under the same licence. No endorsement is implied." data-zh="再使用请署名并注明来源、链接许可、标示修改，改编须沿用相同许可。摄影者并未为本站背书。">Nyatakan pencipta dan sumber, pautkan lesen dan tandakan perubahan. Kongsi adaptasi dengan lesen yang sama. Tiada sokongan tersirat.</span></p>
+        </section>
         <section id="had-liabiliti" class="legal-block">
           <div class="section-marker"><span>04</span><i></i><span data-i18n="marker_04" data-ms={t.marker_04.ms} data-en={t.marker_04.en} data-zh={t.marker_04.zh}>{t.marker_04.ms}</span></div>
           <h2>按"现状"提供，<em>不作默示担保。</em></h2>
@@ -225,7 +235,7 @@ const t = {
         <section id="pautan-luar" class="legal-block">
           <div class="section-marker"><span>05</span><i></i><span data-i18n="marker_05" data-ms={t.marker_05.ms} data-en={t.marker_05.en} data-zh={t.marker_05.zh}>{t.marker_05.ms}</span></div>
           <h2>离开本站后，<em>请留意其条款。</em></h2>
-          <p>本网站可能包含指向 Google Maps、Unsplash、官方旅游局网站等第三方资源的超链接。此类链接仅为方便访问者获取补充信息而设，不代表我们对该等网站内容、产品、服务或政策的背书、担保或控制。您访问任何外部网站时所产生的风险，均由您自行承担。</p>
+          <p>本网站可能包含指向 Google Maps、Wikimedia Commons、官方旅游局网站等第三方资源的超链接。此类链接仅为方便访问者获取补充信息而设，不代表我们对该等网站内容、产品、服务或政策的背书、担保或控制。您访问任何外部网站时所产生的风险，均由您自行承担。</p>
           <p>我们鼓励您在离开本网站时阅读每一个访问网站的服务条款与隐私政策，特别是涉及个人信息提交或在线支付的场景。</p>
         </section>
         <section id="perubahan" class="legal-block">
@@ -300,6 +310,7 @@ const t = {
       <div class="footer-image-col">
         <p class="footer-heading" data-i18n="footer_image_heading" data-ms={t.footer_image_heading.ms} data-en={t.footer_image_heading.en} data-zh={t.footer_image_heading.zh}>{t.footer_image_heading.ms}</p>
         <p class="footer-image-note" data-i18n="footer_image_note" data-ms={t.footer_image_note.ms} data-en={t.footer_image_note.en} data-zh={t.footer_image_note.zh}>{t.footer_image_note.ms}</p>
+        <a class="footer-to-top" href="/terms/#photo-sources"><span data-i18n="image_sources" data-ms="Sumber foto dan lesen" data-en="Photo sources and licence" data-zh="照片来源与许可">Sumber foto dan lesen</span></a>
         <a class="footer-to-top" href="#atas" data-i18n="footer_to_top" data-ms={t.footer_to_top.ms} data-en={t.footer_to_top.en} data-zh={t.footer_to_top.zh}>{t.footer_to_top.ms}</a>
       </div>
     </div>

@@ -1,6 +1,6 @@
 ---
 /**
- * Design reminder: “Graviti songsang, poster Nyonya” — real museum photos carry
+ * Design reminder: “Graviti songsang, poster Nyonya” — neighbourhood photos carry
  * the story; coral route marks and inverted shophouse geometry carry the interface.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -19,7 +19,6 @@ const attractionSchema = {
   name: "Upside Down Museum Penang",
   ...(pageURL ? { url: pageURL } : {}),
   description: "Muzium ilusi terbalik interaktif di kawasan Warisan Dunia George Town, Pulau Pinang — bertempat di rumah kedai tradisional dengan pelbagai ruang tematik songsang dan hiasan gaya Nyonya tempatan, mencipta pengalaman fotografi kreatif.",
-  image: Astro.site ? new URL("/upside-down-museum-exterior.jpg", Astro.site).toString() : undefined,
   address: { "@type": "PostalAddress", streetAddress: "45, Lebuh Kimberley", addressLocality: "George Town", postalCode: "10100", addressRegion: "Pulau Pinang", addressCountry: "MY" },
   geo: { "@type": "GeoCoordinates", latitude: 5.4158046, longitude: 100.3335296 },
   telephone: "+60 4-264 2660",
@@ -36,7 +35,8 @@ const t = {
   header_pin_aria: { ms: "Lihat alamat di Google Maps", en: "View address on Google Maps", zh: "在 Google Maps 查看地址" },
   header_pin_text: { ms: "45 Lebuh Kimberley", en: "45 Lebuh Kimberley", zh: "45 金伯利街" },
   header_aria_brand: { ms: "Muzium Terbalik · Kembali ke atas", en: "Upside Down Museum · Back to top", zh: "颠倒博物馆 · 返回页首" },
-  logo_alt: { ms: "Logo rumah kedai biru terbalik Muzium Terbalik", en: "Upside Down Museum blue inverted shophouse logo", zh: "倒立蓝色店屋颠倒博物馆标志" },
+  hero_street_alt: {"ms": "Deretan rumah kedai warisan di Lebuh Kimberley", "en": "Heritage shophouses on Lebuh Kimberley", "zh": "金伯利街沿街的传统店屋"},
+  logo_alt: {"ms": "Lambang panduan dengan rumah kedai terbalik", "en": "Guide emblem with an inverted shophouse", "zh": "独立指南的倒立店屋图标"},
   brand_small: { ms: "Muzium · Pulau Pinang", en: "Museum · Penang", zh: "Museum · 槟城" },
   eyebrow_location: { ms: "George Town · Pulau Pinang", en: "George Town · Penang", zh: "乔治市 · 槟城" },
   hero_title_inner_a: {"ms": "Muzium Terbalik Penang. ", "en": "Upside Down Museum Penang. ", "zh": "槟城颠倒博物馆。"},
@@ -44,11 +44,11 @@ const t = {
   hero_intro: { ms: "Masuk ke sebuah rumah kedai tradisional di Lebuh Kimberley, dan lihat semula Pulau Pinang dari sudut yang songsang. Enam ruang tematik, satu memori George Town yang diterbalikkan sepenuhnya — banyak sebab untuk anda memutar skrin telefon.", en: "Step into a traditional shophouse on Lebuh Kimberley and rediscover Penang from an upside-down angle. Six themed rooms, one fully flipped George Town memory — plenty of reasons to rotate your phone screen.", zh: "走进金伯利街（Lebuh Kimberley）一间传统老店屋，用颠倒的视角重新看槟城。六大主题空间，一条完全翻转的乔治市记忆，给你无数旋转手机屏幕的理由。" },
   hero_plan: { ms: "Rancang lawatan", en: "Plan your visit", zh: "规划行程" },
   hero_open_map: { ms: "Buka peta", en: "Open map", zh: "打开地图" },
-  photo_credit: { ms: "Gambar dalaman hanyalah rujukan visual untuk pemandangan sebenar.", en: "Interior photos are only a visual reference of the actual scene.", zh: "馆内图片仅作为真实场景的视觉参考。" },
+  photo_credit: {"ms": "Foto menunjukkan kawasan sekitar muzium di Lebuh Kimberley.", "en": "Photos show the museum neighbourhood on Lebuh Kimberley.", "zh": "实景照片展示博物馆所在的金伯利街周边。"},
   hero_visual_aria: { ms: "Tampak luar Muzium Terbalik di Lebuh Kimberley, George Town", en: "Upside Down Museum exterior on Lebuh Kimberley, George Town", zh: "槟城金伯利街颠倒博物馆入口外观" },
   poster_stamp_1: { ms: "SEJAK", en: "EST.", zh: "始创" },
   poster_stamp_2: { ms: "2015", en: "2015", zh: "2015" },
-  image_note: { ms: "Pintu masuk muzium · Lebuh Kimberley", en: "Museum entrance · Lebuh Kimberley", zh: "博物馆入口 · 金伯利街" },
+  image_note: {"ms": "Lebuh Kimberley · George Town", "en": "Lebuh Kimberley · George Town", "zh": "乔治市 · 金伯利街"},
   facts_aria: { ms: "Maklumat utama", en: "Key information", zh: "核心信息" },
   facts_open_label: { ms: "WAKTU", en: "HOURS", zh: "开放时间" },
   facts_open_small: { ms: "Buka setiap hari · Kemasukan terakhir 17:45", en: "Open daily · Last entry 17:45", zh: "每日开放 · 最晚入场 17:45" },
@@ -61,8 +61,8 @@ const t = {
   h2_01_a: { ms: "Rumah kedai yang biasa. ", en: "An ordinary shophouse. ", zh: "寻常的店屋。" },
   h2_01_b: { ms: "Sudut yang mustahil.", en: "Impossible angles.", zh: "不可能的角度。" },
   p_01: { ms: "Muzium ini menyongsangkan sepenuhnya ruang tamu, dapur, ruang makan dan tema yang membawa imej jalanan George Town — rahsianya bukan sekadar perabot yang tergantung di siling, tetapi sudut kamera dan pose yang betul.", en: "The museum fully flips living rooms, kitchens, dining spaces and George Town street-themed scenes — the trick is not just furniture hanging from the ceiling, but the right camera angle and pose.", zh: "这座博物馆把客厅、厨房、餐厅以及融入乔治市街景意象的主题空间，全部彻底倒转布置。诀窍并不只是挂满家具的天花板——更关键的是镜头视角与摆对姿势。" },
-  story_room_alt: { ms: "Ruang tamu tematik dengan perabot songsang di dalam muzium", en: "Themed living room with inverted furniture inside the museum", zh: "颠倒博物馆内倒置家具的主题客厅场景" },
-  figcaption_01: { ms: "JANGAN TERUS PERCAYA MATA ANDA.", en: "DON'T TRUST WHAT YOU FIRST SEE.", zh: "不要相信你第一眼看到的。" },
+  story_room_alt: {"ms": "Pemandangan siang di Lebuh Kimberley", "en": "Daytime street view along Lebuh Kimberley", "zh": "金伯利街白天的街景"},
+  figcaption_01: {"ms": "Lebuh Kimberley pada waktu siang", "en": "Lebuh Kimberley by day", "zh": "白天的金伯利街"},
   note_a_title: { ms: "Ikut panduan dulu", en: "Follow the guide cards", zh: "跟着示范走" },
   note_a_p: {"ms": "Cuba beberapa gambar untuk mencari sudut. Ikut arahan kakitangan dan peraturan set semasa lawatan.", "en": "Try a few shots to find the angle. Follow staff instructions and current set rules.", "zh": "先试拍几张寻找角度，并遵守工作人员指引与现场布景规则。"},
   note_b_title: { ms: "Pilih waktu yang tepat", en: "Pick the right time", zh: "挑对时间更出片" },
@@ -120,13 +120,13 @@ const t = {
   sights_2: { ms: "Khoo Kongsi", en: "Khoo Kongsi clan house", zh: "邱公司 Khoo Kongsi 宗祠" },
   sights_3: { ms: "Menara Tinjau Komtar", en: "Komtar Tower observation deck", zh: "Komtar 光大大厦观景台" },
   sights_4: { ms: "Rumah Biru Cheong Fatt Tze", en: "Cheong Fatt Tze Blue Mansion", zh: "张弼士故居 Cheong Fatt Tze 蓝屋" },
-  nearby_photo_alt: { ms: "Pelawat bergambar di dapur gaya Nyonya songsang dalam muzium", en: "Visitors posing in an inverted Nyonya-style kitchen scene", zh: "颠倒博物馆倒置娘惹风格厨房场景内游客摆拍" },
-  figcaption_04: { ms: "GAMBAR BAIK SELALU BERMULA DARI SUDUT YANG SALAH.", en: "A GREAT PHOTO ALWAYS STARTS FROM A WRONG ANGLE.", zh: "好照片，往往从一个错误的角度开始。" },
+  nearby_photo_alt: {"ms": "Gerai makanan malam di Lebuh Kimberley", "en": "Night food stalls on Lebuh Kimberley", "zh": "金伯利街的夜间小吃摊"},
+  figcaption_04: {"ms": "Gerai malam di Lebuh Kimberley", "en": "Evening stalls on Lebuh Kimberley", "zh": "金伯利街夜摊"},
   marker_05_label: { ms: "Soalan lazim", en: "Frequently asked", zh: "常见问题" },
   eyebrow_05: { ms: "Sebelum memutar kamera", en: "Before you flip the camera", zh: "在翻转镜头之前" },
   h2_05_a: { ms: "Jawapan ringkas untuk ", en: "Short answers for ", zh: "给" },
   h2_05_b: { ms: "perjalanan seharian anda.", en: "your whole day itinerary.", zh: "整天行程的简短回答。" },
-  faq_group_alt: { ms: "Keluarga pelawat bergambar di ruang songsang Muzium Terbalik Pulau Pinang", en: "Family posing in an inverted room at Upside Down Museum Penang", zh: "家庭游客在槟城颠倒博物馆倒置房间内合影" },
+  faq_group_alt: {"ms": "Pejalan kaki dan gerai di Lebuh Kimberley", "en": "Pedestrians and stalls on Lebuh Kimberley", "zh": "金伯利街的行人与摊位"},
   faq_1_s: { ms: "Berapa lama masa yang disyorkan untuk melawat?", en: "How long should I allow for the visit?", zh: "建议预留多长时间参观？" },
   faq_1_p: { ms: "Sediakan masa lebih kurang 1 jam untuk melawat semua ruang dan bergambar. Jika ingin latar belakang bersih tanpa orang ramai, sebaiknya datang pada hari bekerja atau waktu pagi.", en: "Allow about 1 hour to see all spaces and take photos. For a clean, crowd-free background, come on a weekday or early in the morning.", zh: "建议约 1 小时从容逛完展区并拍照。如果想避开人群、拍出干净的背景，推荐工作日或上午时段前往。" },
   faq_2_s: { ms: "Bolehkah mengambil gambar di dalam?", en: "Is photography allowed inside?", zh: "馆内允许拍照吗？" },
@@ -141,7 +141,7 @@ const t = {
   h2_closing_a: { ms: "Rancang selama satu jam. ", en: "Plan for one hour. ", zh: "计划一小时。" },
   h2_closing_b: { ms: "Bawa balik keseluruhan album gambar songsang.", en: "Go home with a whole album upside down.", zh: "带回一整辑颠倒的照片。" },
   closing_button: { ms: "Mulakan perjalanan", en: "Start your visit", zh: "开启旅程" },
-  footer_nonprofit: { ms: "Laman web ini adalah projek panduan maklumat pelawat bebas dan bukan untung. Tiada pertalian dengan mana-mana agensi kerajaan atau organisasi rasmi.", en: "This website is an independent, non-profit visitor information guide project. It is not affiliated with any government agency or official organization.", zh: "本网站为一个独立的非营利游客信息指南项目，与任何政府机构或官方组织均无隶属关系。" },
+  footer_nonprofit: {"ms": "Panduan pelawat bebas tanpa hubungan rasmi dengan muzium atau kerajaan. Paparan iklan tidak diaktifkan.", "en": "Independent visitor guide with no official museum or government affiliation. Ad delivery is disabled.", "zh": "独立游客指南，与博物馆及政府机构无隶属关系。广告展示未启用。"},
   footer_sources_prefix: {"ms": "Rujukan perancangan: ", "en": "Planning references: ", "zh": "行程参考："},
   footer_sources_sep1: { ms: "、", en: ", ", zh: "、" },
   footer_sources_sep2: { ms: " dan ", en: " and ", zh: "与" },
@@ -155,7 +155,7 @@ const t = {
   footer_legal_cookies: { ms: "Tetapan Cookie", en: "Cookie Settings", zh: "Cookie 设置" },
   footer_copyright: { ms: "© 2026 Upside Down Museum Guide. Hak cipta terpelihara.", en: "© 2026 Upside Down Museum Guide. All rights reserved.", zh: "© 2026 Upside Down Museum Guide。保留所有权利。" },
   footer_image_heading: { ms: "Pernyataan hak cipta gambar", en: "Image copyright notice", zh: "图片产权声明" },
-  footer_image_note: {"ms": "Gambar disampaikan sebagai aset laman. Hak cipta kekal milik pemilik masing-masing; tiada lesen baharu didakwa.", "en": "Images are served as site assets. Copyright remains with the respective owners; no new licence is asserted.", "zh": "图片作为网站资源提供，版权归各自所有者；本站不新增授权声明。"},
+  footer_image_note: {"ms": "Hak cipta imej kekal pada pemiliknya. Foto jalan oleh philip.mallis, CC BY-SA 2.0.", "en": "Image rights remain with their owners. Street photos by philip.mallis, CC BY-SA 2.0.", "zh": "图片版权归各自权利人。街景摄影 philip.mallis，采用 CC BY-SA 2.0。"},
   footer_to_top: { ms: "Ke atas ↑", en: "Back to top ↑", zh: "回到顶部 ↑" },
   lang_switch_ms: { ms: "MS", en: "MS", zh: "马来" },
   lang_switch_en: { ms: "EN", en: "EN", zh: "英文" },
@@ -221,7 +221,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
       <div class="hero-visual" data-i18n="hero_visual_aria_label" data-ms={t.hero_visual_aria.ms} data-en={t.hero_visual_aria.en} data-zh={t.hero_visual_aria.zh} aria-label={t.hero_visual_aria.ms}>
         <div class="poster-stamp"><span data-i18n="poster_stamp_1" data-ms={t.poster_stamp_1.ms} data-en={t.poster_stamp_1.en} data-zh={t.poster_stamp_1.zh}>{t.poster_stamp_1.ms}</span><br /><span data-i18n="poster_stamp_2" data-ms={t.poster_stamp_2.ms} data-en={t.poster_stamp_2.en} data-zh={t.poster_stamp_2.zh}>{t.poster_stamp_2.ms}</span></div>
         <img class="hero-graphic" data-fallback src="/upside-down-museum-abstract-hero.png" alt="" aria-hidden="true" />
-        <img class="hero-photo" src="/upside-down-museum-exterior.jpg" data-i18n="hero_exterior_alt" data-ms={t.logo_alt.ms} data-en={t.logo_alt.en} data-zh={t.logo_alt.zh} alt={t.logo_alt.ms} />
+        <img class="hero-photo" src="/kimberley-heritage.jpg" data-i18n="hero_exterior_alt" data-ms={t.hero_street_alt.ms} data-en={t.hero_street_alt.en} data-zh={t.hero_street_alt.zh} alt={t.hero_street_alt.ms} />
         <p class="image-note" data-i18n="image_note" data-ms={t.image_note.ms} data-en={t.image_note.en} data-zh={t.image_note.zh}>{t.image_note.ms}</p>
         <div class="corner-frame" aria-hidden="true"></div>
       </div>
@@ -246,7 +246,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
           <p data-i18n="p_01" data-ms={t.p_01.ms} data-en={t.p_01.en} data-zh={t.p_01.zh}>{t.p_01.ms}</p>
         </div>
         <figure class="tilt-photo photo-room">
-          <img src="/upside-down-museum-room.jpg" data-i18n="story_room_alt" data-ms={t.story_room_alt.ms} data-en={t.story_room_alt.en} data-zh={t.story_room_alt.zh} alt={t.story_room_alt.ms} loading="lazy" />
+          <img src="/kimberley-street.jpg" data-i18n="story_room_alt" data-ms={t.story_room_alt.ms} data-en={t.story_room_alt.en} data-zh={t.story_room_alt.zh} alt={t.story_room_alt.ms} loading="lazy" />
           <figcaption data-i18n="figcaption_01" data-ms={t.figcaption_01.ms} data-en={t.figcaption_01.en} data-zh={t.figcaption_01.zh}>{t.figcaption_01.ms}</figcaption>
         </figure>
         <div class="story-notes">
@@ -357,7 +357,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
             </ul>
           </article>
           <figure class="nearby-photo">
-            <img src="/upside-down-museum-interior.jpg" data-i18n="nearby_photo_alt" data-ms={t.nearby_photo_alt.ms} data-en={t.nearby_photo_alt.en} data-zh={t.nearby_photo_alt.zh} alt={t.nearby_photo_alt.ms} loading="lazy" />
+            <img src="/kimberley-night.jpg" data-i18n="nearby_photo_alt" data-ms={t.nearby_photo_alt.ms} data-en={t.nearby_photo_alt.en} data-zh={t.nearby_photo_alt.zh} alt={t.nearby_photo_alt.ms} loading="lazy" />
             <figcaption data-i18n="figcaption_04" data-ms={t.figcaption_04.ms} data-en={t.figcaption_04.en} data-zh={t.figcaption_04.zh}>{t.figcaption_04.ms}</figcaption>
           </figure>
         </div>
@@ -373,7 +373,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
         <h2 id="tajuk-soalan">
           <span data-i18n="h2_05_a" data-ms={t.h2_05_a.ms} data-en={t.h2_05_a.en} data-zh={t.h2_05_a.zh}>{t.h2_05_a.ms}</span><em data-i18n="h2_05_b" data-ms={t.h2_05_b.ms} data-en={t.h2_05_b.en} data-zh={t.h2_05_b.zh}>{t.h2_05_b.ms}</em>
         </h2>
-        <img src="/upside-down-museum-group.jpg" data-i18n="faq_group_alt" data-ms={t.faq_group_alt.ms} data-en={t.faq_group_alt.en} data-zh={t.faq_group_alt.zh} alt={t.faq_group_alt.ms} loading="lazy" />
+        <img src="/kimberley-stalls.jpg" data-i18n="faq_group_alt" data-ms={t.faq_group_alt.ms} data-en={t.faq_group_alt.en} data-zh={t.faq_group_alt.zh} alt={t.faq_group_alt.ms} loading="lazy" />
       </div>
       <div class="faq-list">
         <details open><summary data-i18n="faq_1_s" data-ms={t.faq_1_s.ms} data-en={t.faq_1_s.en} data-zh={t.faq_1_s.zh}>{t.faq_1_s.ms}<span>+</span></summary><p data-i18n="faq_1_p" data-ms={t.faq_1_p.ms} data-en={t.faq_1_p.en} data-zh={t.faq_1_p.zh}>{t.faq_1_p.ms}</p></details>
@@ -428,6 +428,7 @@ const faqSchemaFor = (lang: "ms" | "en" | "zh") => ({
       <div class="footer-image-col">
         <p class="footer-heading" data-i18n="footer_image_heading" data-ms={t.footer_image_heading.ms} data-en={t.footer_image_heading.en} data-zh={t.footer_image_heading.zh}>{t.footer_image_heading.ms}</p>
         <p class="footer-image-note" data-i18n="footer_image_note" data-ms={t.footer_image_note.ms} data-en={t.footer_image_note.en} data-zh={t.footer_image_note.zh}>{t.footer_image_note.ms}</p>
+        <a class="footer-to-top" href="/terms/#photo-sources"><span data-i18n="image_sources" data-ms="Sumber foto dan lesen" data-en="Photo sources and licence" data-zh="照片来源与许可">Sumber foto dan lesen</span></a>
         <a class="footer-to-top" href="#atas" data-i18n="footer_to_top" data-ms={t.footer_to_top.ms} data-en={t.footer_to_top.en} data-zh={t.footer_to_top.zh}>{t.footer_to_top.ms}</a>
       </div>
     </div>
